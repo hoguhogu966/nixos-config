@@ -536,11 +536,11 @@
     "i-have-adhd": {
       "flake": false,
       "locked": {
-        "lastModified": 1796767348,
-        "narHash": "sha256-44FIUCV2BdKU2oi9mDQUeWK9FaOHtts4vhOz9fgubDQ=",
+        "lastModified": 1796774837,
+        "narHash": "sha256-khU2HZcuh6zT1n8dUPbbLC1RtB+Yajmngq3/eOd0Cn4=",
         "owner": "ayghri",
         "repo": "i-have-adhd",
-        "rev": "885e1b38af7c8a1aba2504777c12a82677b29612",
+        "rev": "e32d02007cdb317887b52327ea66da0cc9c7a319",
         "type": "github"
       },
       "original": {
