@@ -51,6 +51,7 @@
     ./programs/zotero
     ./programs/vscodium
     ./programs/anki
+    ./programs/brew/keycastr
 
     # utils
     ./programs/nh
