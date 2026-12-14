@@ -130,7 +130,7 @@
         ];
       };
       widget.clock = {
-        format = "{:%H:%M}";
+        format = "{:%Y/%m/%d %H:%M}";
         vertical_format = "{:%H\\n%M}";
         tooltip_format = "{:%Y/%m/%d %H:%M (%a)}";
       };

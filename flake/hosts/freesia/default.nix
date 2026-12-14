@@ -18,7 +18,7 @@ nix-darwin.lib.darwinSystem {
     sops-nix.darwinModules.sops
 
     nix-homebrew.darwinModules.nix-homebrew
-    {
+    ({ pkgs, ... }: {
       nix-homebrew = {
         enable = true;
         user = username;
@@ -27,10 +27,18 @@ nix-darwin.lib.darwinSystem {
           "homebrew/homebrew-core" = homebrew-core;
           "homebrew/homebrew-cask" = homebrew-cask;
           "homebrew/homebrew-bundle" = homebrew-bundle;
+          # Local tap for version-pinned casks. Homebrew 7 refuses to load cask files
+          # outside a tap, so the pinned definitions live in ./homebrew-tap. The key is
+          # the tap's directory name (`<user>/homebrew-<repo>`), and `homebrew.taps` picks
+          # up the attribute names, so the tap is also listed in the generated Brewfile.
+          "siokonbu966/homebrew-casks" = pkgs.runCommandLocal "homebrew-casks" { } ''
+            mkdir -p $out
+            cp -R ${./homebrew-tap}/. $out/
+          '';
         };
         mutableTaps = false;
       };
-    }
+    })
     ({ config, ... }: {
       homebrew.taps = builtins.attrNames config.nix-homebrew.taps;
     })
@@ -44,6 +52,7 @@ nix-darwin.lib.darwinSystem {
           souieba = final.callPackage ../../../pkgs/souieba.nix { };
           rea = final.callPackage ../../../pkgs/rea.nix { };
           plamonic = final.callPackage ../../../pkgs/plamonic.nix { };
+          gitea-cli = final.callPackage ../../../pkgs/gitea-cli.nix { };
           ollama = final.callPackage ../../../pkgs/ollama.nix {
             ollama = inputs.nixpkgs-unstable.legacyPackages.${final.stdenv.hostPlatform.system}.ollama;
           };

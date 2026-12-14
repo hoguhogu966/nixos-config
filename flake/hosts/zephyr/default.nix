@@ -15,6 +15,7 @@ nix-darwin.lib.darwinSystem {
         (final: prev: {
           # Self-built, pinned ahead of nixpkgs (nixpkgs' cloudflared lags releases).
           cloudflared = final.callPackage ../../../pkgs/cloudflared.nix { };
+          gitea-cli =  final.callPackage ../../../pkgs/gitea-cli.nix { };
         })
       ];
     }

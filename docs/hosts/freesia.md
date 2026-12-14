@@ -33,6 +33,8 @@ macOS laptop — nix-darwin on `aarch64-darwin`. Full-featured, includes Homebre
 
 `nix-homebrew` manages immutable taps (`homebrew-core`, `homebrew-cask`, `homebrew-bundle`, `autoMigrate = true`, `mutableTaps = false`). Casks: `firefox`, `ghostty`, `karabiner-elements`, `discord`, `slack`, `google-chrome`, `lm-studio`, `tailscale-app`, `appcleaner`, `whatcable`, `anki`, `obs`. `onActivation.autoUpdate = false`.
 
+`flake/hosts/freesia/homebrew-tap` is a local tap (`siokonbu966/casks`) wired into `nix-homebrew.taps`, used to hold version-pinned casks (Homebrew 7 refuses to load cask files outside a tap). Karabiner-Elements is pinned to 16.3.0 via `siokonbu966/casks/karabiner-elements-16-3`, and `home/programs/karabiner-elements` disables the app's Sparkle update checks so the pin holds.
+
 ## Secrets (sops-nix)
 
 Age key for this host is registered in `.sops.yaml`. `modules/sops` manages `samba_credentials`, `cachix_auth_token`, `github_token`, and the `nix-netrc` template.

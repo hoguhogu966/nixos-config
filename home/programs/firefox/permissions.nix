@@ -7,9 +7,52 @@ let
     "https://docs.google.com"
     "https://www.figma.com"
   ];
+
+  # Per-permission allow lists for the enterprise policies below. Entries
+  # are origins including the scheme, matching the schema pattern
+  # "^([Ff][Ii][Ll][Ee]://.*|[Hh][Tt][Tt][Pp][Ss]?://[^/]+/?)$" — scheme
+  # and host only, no path. Every origin the service uses must be listed
+  # separately, including subdomains.
+  cameraAllowOrigins = [
+    "https://ptb.discord.com"
+    "https://fluxer.com"
+    "https://app.slack.com"
+    "https://app.zoom.us"
+  ];
+  micAllowOrigins = [
+    "https://ptb.discord.com"
+    "https://fluxer.com"
+    "https://app.slack.com"
+    "https://app.zoom.us"
+  ];
+  screenShareAllowOrigins = [
+    "https://ptb.discord.com"
+    "https://fluxer.com"
+    "https://app.slack.com"
+    "https://app.zoom.us"
+  ];
 in
 {
-  inherit shortcutAllowOrigins;
+  inherit shortcutAllowOrigins cameraAllowOrigins micAllowOrigins screenShareAllowOrigins;
+
+  # policies.json Permissions, consumed by programs.firefox.policies in
+  # default.nix. The policy writes each origin into the permission manager
+  # as an ALLOW entry on every startup, so the listed sites skip the
+  # prompt; every other site keeps the default "ask" behaviour (the
+  # profile no longer sets permissions.default.camera/microphone, and
+  # "media.getusermedia.screensharing.enabled" stays at its default of
+  # true, without which screen capture would be rejected outright).
+  #
+  # Key names are case sensitive and come from Firefox's
+  # policies-schema.json: "Allow" (not "allow") and "ScreenShare" (not
+  # "ScreenSharing"). "ScreenShare" needs Firefox 142+. BlockNewRequests
+  # and Locked are deliberately absent: they would turn the default from
+  # "ask" into "block".
+  policies.Permissions = {
+    Camera.Allow = cameraAllowOrigins;
+    Microphone.Allow = micAllowOrigins;
+    ScreenShare.Allow = screenShareAllowOrigins;
+  };
 
   # AutoConfig JavaScript appended to mozilla.cfg through the nixpkgs
   # Firefox wrapper's extraPrefs argument. Firefox evaluates it with
@@ -17,7 +60,9 @@ in
   # grants the "shortcuts" permission to each origin the same way the
   # site permission UI would. policies.json cannot express this: its
   # Permissions policy has no Shortcuts key, so per-origin exceptions
-  # have to be written to the permission manager directly.
+  # have to be written to the permission manager directly. Camera,
+  # microphone and screen sharing do have policy keys, so they live in
+  # policies.Permissions above instead of here.
   #
   # The script only adds permissions. Removing an origin from the list
   # above does not revoke it; use the site permission UI once if needed.

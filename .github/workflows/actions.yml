@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
 
     steps:
       - uses: actions/checkout@v5
@@ -32,8 +32,15 @@ jobs:
       - uses: cachix/install-nix-action@v31
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          # Keep memory use bounded (four parallel builds with four compile
+          # jobs each got the runner OOM-killed) and pull from the same
+          # caches as modules/cachix so fewer derivations are built locally.
           extra_nix_config: |
             experimental-features = nix-command flakes
+            max-jobs = 2
+            cores = 2
+            extra-substituters = https://siokonbu966.cachix.org https://kopuz.cachix.org https://nix-community.cachix.org https://ghostty.cachix.org https://niri.cachix.org https://lanzaboote.cachix.org https://cache.nixos-cuda.org
+            extra-trusted-public-keys = siokonbu966.cachix.org-1:RrvzXSLjP8pq8fgMSeI62P5l19lLinBd5cYSF017pKg= kopuz.cachix.org-1:J2X3AnAYhKTJW5S3aCLoA1ckonQXVNZMQvhZA0YAufw= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= ghostty.cachix.org-1:QB389yTa6gTyneehvqG58y0WnHjQOqgnA+wBnpWWxns= niri.cachix.org-1:Wv0UzwLBOfMIiQRtEPf50VzM2g0R0u1uJj59y/v68cM= lanzaboote.cachix.org-1:Nt9//zGmqkg1k5iu+B3bkj3OmHKjSw9pvf3faffLLNk= cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=
 
       - uses: cachix/cachix-action@v17
         with:
@@ -45,7 +52,7 @@ jobs:
 
   build-darwin:
     runs-on: macos-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
 
     steps:
       - uses: actions/checkout@v5
@@ -62,6 +69,10 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           extra_nix_config: |
             experimental-features = nix-command flakes
+            max-jobs = 2
+            cores = 2
+            extra-substituters = https://siokonbu966.cachix.org https://kopuz.cachix.org https://nix-community.cachix.org https://ghostty.cachix.org https://niri.cachix.org https://lanzaboote.cachix.org https://cache.nixos-cuda.org
+            extra-trusted-public-keys = siokonbu966.cachix.org-1:RrvzXSLjP8pq8fgMSeI62P5l19lLinBd5cYSF017pKg= kopuz.cachix.org-1:J2X3AnAYhKTJW5S3aCLoA1ckonQXVNZMQvhZA0YAufw= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= ghostty.cachix.org-1:QB389yTa6gTyneehvqG58y0WnHjQOqgnA+wBnpWWxns= niri.cachix.org-1:Wv0UzwLBOfMIiQRtEPf50VzM2g0R0u1uJj59y/v68cM= lanzaboote.cachix.org-1:Nt9//zGmqkg1k5iu+B3bkj3OmHKjSw9pvf3faffLLNk= cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=
 
       - uses: cachix/cachix-action@v17
         with:

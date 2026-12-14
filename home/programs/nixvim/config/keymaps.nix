@@ -93,10 +93,16 @@
       options = { desc = "close current buffer"; };
     } 
     {
-    mode = "n";
+      mode = "n";
       key = "<A-k>";
       action = "<cmd>noh<CR>";
       options = { desc = "disable highlight"; };
+    }
+    {
+      mode = "x";
+      key = "p";
+      action = "\"_dp";
+      options = { desc = "no override clipboard resistor"; };
     }
   ];
 }

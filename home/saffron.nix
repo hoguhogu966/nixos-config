@@ -31,6 +31,7 @@
     ./programs/wl-clipboard
     ./programs/late-sh
     ./programs/rea
+    ./programs/ffmpeg
 
     # gui
     ./programs/fuzzel
@@ -55,6 +56,7 @@
     #./programs/lmstudio
     ./programs/signal-desktop
     ./programs/zotero
+    ./programs/anki
 
     # utils
     ./programs/fontconfig
@@ -98,7 +100,6 @@
     # tools
     ./tools/cursor
     ./tools/default-app
-    ./tools/variables
   ]
   ++ lib.optionals (!isCI) [
     ./programs/cisco-packet-tracer

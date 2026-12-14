@@ -89,6 +89,15 @@
     zsh.enable = true;
     # Install firefox.
     firefox.enable = true;
+    # On Linux Firefox is built with MOZ_SYSTEM_POLICIES and reads
+    # /etc/firefox/policies/policies.json *instead of* the Home Manager
+    # wrapper's distribution/policies.json whenever the former exists
+    # (EnterprisePoliciesParent.sys.mjs, JSONPoliciesProvider). The NixOS
+    # module always writes that file while firefox.enable is set, so the
+    # per-site allow lists from home/programs/firefox/permissions.nix have
+    # to be repeated here or they never reach Firefox. Home Manager keeps
+    # its own copy for hosts without this system file (darwin, crinum).
+    firefox.policies = (import ./home/programs/firefox/permissions.nix).policies;
   };
 
   programs.dconf.enable = true;

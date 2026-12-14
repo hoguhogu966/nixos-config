@@ -46,7 +46,7 @@ nix eval '.#darwinConfigurations.<host>.config.system.build.toplevel.drvPath'
 - Keep `main`/`master` protected. When the current branch is protected or mismatched, agree on a task-specific branch/worktree with the user before editing, staging, committing, or pushing.
 - Commit messages: **English only** (enforced by `home/programs/opencode/AGENTS.md`). Use Conventional Commits as in history: `feat(opencode): ...`, `fix(sops): ...`, `chore(nix): ...`, `refactor(git): ...`.
 - **`git add` every new file before building/evaluating.** Flakes ignore untracked files, so the evaluator won't see them.
-- Flake input updates are automated daily (`.github/workflows/update-flake.yml`, min release age 3 days, auto-merge). Don't hand-edit `flake.lock`.
+- Flake input updates are automated daily (`.github/workflows/update-flake.yml`, min release age 3 days). Pull requests are merged by the workflow's `merge` job only after the `build` and `build-darwin` checks succeed. Don't hand-edit `flake.lock`.
 
 ## Gotchas
 

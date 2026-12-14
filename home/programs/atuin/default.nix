@@ -3,6 +3,8 @@
   programs.atuin = {
     enable = true;
     enableZshIntegration = true;
+    enableBashIntegration = true;
+    flags = [ "--disable-up-arrow" ];
 
     # nixpkgs (nixos-26.05) ships atuin 18.15.2, which predates [threads].
     # Take a newer build from the nixpkgs-unstable input, the same pattern

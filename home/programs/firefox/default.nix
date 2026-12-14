@@ -84,13 +84,13 @@ in
 
           "permissions.default.camera" = 2;
           "permissions.default.microphone" = 2;
+          "media.getusermedia.screensharing.enabled" = true;
           "permissions.default.geo" = 2;
           "permissions.default.desktop-notification" = 2;
           # Blocks keyboard-shortcut overrides globally; per-site exceptions
           # live in permissions.nix.
           "permissions.default.shortcuts" = 2;
           "permissions.default.xr" = 2;
-          "media.getusermedia.screensharing.enabled" = false;
 
           # Privacy preferences adapted from nyanshiba/firefox-profile-settings
           # at 7e0216b218764be55340119e941488224bb26fda.
@@ -154,6 +154,11 @@ in
         path = "qdkmkbh0.sub";
       };
     };
+    # Per-origin allow lists for camera, microphone and screen sharing
+    # live in permissions.nix and are rendered into policies.json by the
+    # Firefox wrapper (HM merges this into extraPolicies). Keys are case
+    # sensitive; see permissions.nix for why BlockNewRequests is omitted.
+    policies = permissions.policies;
   };
 
   home.file = {

@@ -1,14 +1,12 @@
 {
   homebrew = {
     enable = true;
-    casks = [
-      # Karabiner requires macOS system integration and privileged components.
-      "ghostty"
-      "karabiner-elements"
-      #"lm-studio"
-    ];
     onActivation = {
       autoUpdate = false;
     };
+    casks = [
+      # Version-pinned cask from the local tap (see flake/hosts/freesia/homebrew-tap).
+      "siokonbu966/casks/karabiner-elements-16-3"
+    ];
   };
 }

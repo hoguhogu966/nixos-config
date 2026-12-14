@@ -28,10 +28,6 @@ inputs:
     description: 'Minimum release age in days'
     required: false
     default: '3'
-  auto-merge:
-    description: 'Enable auto-merge for the PR'
-    required: false
-    default: 'true'
   pr-labels:
     description: 'Comma-separated labels to add'
     required: false
@@ -174,7 +170,6 @@ runs:
         CURRENT_VERSION: ${{ inputs.current-version }}
         NEW_VERSION: ${{ steps.update.outputs.new_version }}
         SKIP_DELAY: ${{ inputs.skip-delay }}
-        AUTO_MERGE: ${{ inputs.auto-merge }}
         PR_LABELS: ${{ inputs.pr-labels }}
         MIN_AGE_DAYS: ${{ inputs.minimum-release-age-days }}
       run: |
@@ -199,6 +194,7 @@ runs:
 
         ---
         This PR was automatically created by the flake update workflow.
+        When auto-merge is enabled, it is merged only after the \`build\` and \`build-darwin\` checks succeed.
         BODY
         )
 
@@ -234,12 +230,6 @@ runs:
         done
 
         url=$(gh pr view "$number" --json url --jq '.url')
-
-        if [ "$AUTO_MERGE" = "true" ]; then
-          if ! gh pr merge "$number" --auto --squash; then
-            echo "::warning::Could not enable auto-merge; branch protection rules may be missing"
-          fi
-        fi
 
         echo "PR URL: $url"
         echo "pr_url=$url" >> "$GITHUB_OUTPUT"

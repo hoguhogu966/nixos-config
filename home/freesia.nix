@@ -3,6 +3,7 @@
   imports = [
     # cli
     ./programs/git
+    ./programs/nix-secure-enclave-key
     ./programs/nixvim
     ./programs/opencode
     ./programs/zsh
@@ -19,14 +20,12 @@
     ./programs/ripgrep
     ./programs/leaf
     ./programs/slack
-    ./programs/tailscale-gui
     ./programs/emacs
     ./programs/ink
     ./programs/nb
     ./programs/direnv
     ./programs/late-sh
     ./programs/appcleaner
-    ./programs/discord
     ./programs/rea
     ./programs/ollama
     ./programs/bat
@@ -36,18 +35,23 @@
 
     # gui
     ./programs/plamonic
+    ./programs/brew/ghostty
+    ./programs/karabiner-elements
     ./programs/ghostty/config.nix
     ./programs/tailscale-gui
     ./programs/appcleaner
-    ./programs/obs
-    ./programs/vesktop
+    ./programs/brew/obs
     ./programs/kopuz
-    ./programs/whatcable
+    ./programs/brew/whatcable
     ./programs/firefox
     ./programs/google-chrome
-    ./programs/discord
+    ./programs/brew/discord
     ./programs/slack
     ./programs/signal-desktop
+    ./programs/zotero
+    ./programs/vscodium
+    ./programs/anki
+    ./programs/brew/keycastr
 
     # utils
     ./programs/nh
@@ -62,8 +66,10 @@
     ./programs/colima
   ];
 
+  # Install OmniWM as an app only; do not start it automatically at login.
   programs.omniwm = {
     enable = true;
+    launchd.enable = false;
   };
 
   home = {
