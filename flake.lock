@@ -1279,11 +1279,11 @@
     "security-audit": {
       "flake": false,
       "locked": {
-        "lastModified": 1789414134,
-        "narHash": "sha256-oVVACjotkHvllQGxEP8yWaEt4c3GxT0d909TUM5P3NM=",
+        "lastModified": 1796894864,
+        "narHash": "sha256-ZB40DiSjN+Ht9TdXfjqDxq3MWyDR95yAgvm/4ocM7ys=",
         "owner": "cloudflare",
         "repo": "security-audit-skill",
-        "rev": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+        "rev": "f60d4b1b46ad661385abc48e0a15b6052090501e",
         "type": "github"
       },
       "original": {
