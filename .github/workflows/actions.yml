@@ -17,7 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Fast feedback: evaluate every host's toplevel on every push/PR. This
+  # Fast feedback: evaluate every host's toplevel on pushes to main, on PR
+  # events, and on manual dispatch. This
   # catches option typos, failed assertions, and missing overlay attributes
   # without building anything. zephyr is excluded because its `color-dis-bot`
   # flake input is a machine-local path (/Users/zephyr/...) that does not
@@ -131,15 +132,21 @@ jobs:
   # Regular PRs are covered by the eval job above.
   build:
     needs: changes
+    # !cancelled() removes the implicit success() so a `changes` failure
+    # cannot skip these builds: skipped builds count as success in
+    # update-flake.yml's merge gate, which would merge update PRs without
+    # ever building them.
     if: >-
-      github.event_name == 'push' ||
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request' && (
-        startsWith(github.head_ref, 'update-flake-') ||
-        github.head_ref == 'update-custom-packages' ||
-        contains(github.event.pull_request.labels.*.name, 'ci:build') ||
-        needs.changes.outputs.pkgs == 'true'
-      ))
+      ${{ !cancelled() && (
+        github.event_name == 'push' ||
+        github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'pull_request' && (
+          startsWith(github.head_ref, 'update-flake-') ||
+          github.head_ref == 'update-custom-packages' ||
+          contains(github.event.pull_request.labels.*.name, 'ci:build') ||
+          needs.changes.outputs.pkgs == 'true'
+        ))
+      ) }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
 
@@ -177,15 +184,20 @@ jobs:
 
   build-darwin:
     needs: changes
+    # Same !cancelled() as `build`: a `changes` failure must not skip this
+    # job, or the update-flake.yml merge gate would see `skipped` (treated
+    # as success) and merge without a darwin build.
     if: >-
-      github.event_name == 'push' ||
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request' && (
-        startsWith(github.head_ref, 'update-flake-') ||
-        github.head_ref == 'update-custom-packages' ||
-        contains(github.event.pull_request.labels.*.name, 'ci:build') ||
-        needs.changes.outputs.pkgs == 'true'
-      ))
+      ${{ !cancelled() && (
+        github.event_name == 'push' ||
+        github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'pull_request' && (
+          startsWith(github.head_ref, 'update-flake-') ||
+          github.head_ref == 'update-custom-packages' ||
+          contains(github.event.pull_request.labels.*.name, 'ci:build') ||
+          needs.changes.outputs.pkgs == 'true'
+        ))
+      ) }}
     runs-on: macos-latest
     timeout-minutes: 240
 
