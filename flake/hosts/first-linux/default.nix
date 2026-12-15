@@ -27,6 +27,10 @@ nixpkgs.lib.nixosSystem {
           ink = final.callPackage ../../../pkgs/ink.nix { };
           effectcraft = final.callPackage ../../../pkgs/effectcraft.nix { };
           souieba = final.callPackage ../../../pkgs/souieba.nix { };
+          rea = final.callPackage ../../../pkgs/rea.nix { };
+          gitea-cli = final.callPackage ../../../pkgs/gitea-cli.nix { };
+          herdr-app = final.callPackage ../../../pkgs/herdr-app.nix { };
+          herdr-core = final.callPackage ../../../pkgs/herdr-core.nix { };
           ollama = final.callPackage ../../../pkgs/ollama.nix {
             ollama = inputs.nixpkgs-unstable.legacyPackages.${final.stdenv.hostPlatform.system}.ollama;
           };

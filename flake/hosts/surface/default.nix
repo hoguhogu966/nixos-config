@@ -19,6 +19,14 @@ nixpkgs.lib.nixosSystem {
     nix-ld.nixosModules.nix-ld
     { programs.nix-ld.dev.enable = true; }
 
+    {
+      nixpkgs.overlays = [
+        (final: prev: {
+          gitea-cli = final.callPackage ../../../pkgs/gitea-cli.nix { };
+        })
+      ];
+    }
+
     home-manager.nixosModules.home-manager {
       home-manager = {
         useGlobalPkgs = true;

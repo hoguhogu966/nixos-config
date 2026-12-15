@@ -25,6 +25,7 @@ nixpkgs.lib.nixosSystem {
       nixpkgs.overlays = [
         (final: prev: {
           ink = final.callPackage ../../../pkgs/ink.nix { };
+          gitea-cli = final.callPackage ../../../pkgs/gitea-cli.nix { };
         })
       ];
     }

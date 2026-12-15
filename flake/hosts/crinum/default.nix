@@ -18,6 +18,14 @@ inputs.nixpkgs.lib.nixosSystem {
     inputs.sops-nix.nixosModules.sops
     inputs.nixos-hardware.nixosModules.microsoft-surface-go
 
+    {
+      nixpkgs.overlays = [
+        (final: prev: {
+          gitea-cli = final.callPackage ../../../pkgs/gitea-cli.nix { };
+        })
+      ];
+    }
+
     inputs.home-manager.nixosModules.home-manager {
       home-manager = {
         useGlobalPkgs = true;

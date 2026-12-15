@@ -4,7 +4,7 @@
   ...
 }:
 let
-  inherit (inputs) nix-darwin nix-homebrew homebrew-core homebrew-cask homebrew-bundle home-manager nixvim my-dotfiles;
+  inherit (inputs) nix-darwin nix-homebrew brew-nix homebrew-core homebrew-cask homebrew-bundle home-manager nixvim my-dotfiles;
 in
 nix-darwin.lib.darwinSystem {
   specialArgs = { inherit self inputs; };
@@ -31,11 +31,15 @@ nix-darwin.lib.darwinSystem {
     })
     {
       nixpkgs.overlays = [
+        brew-nix.overlays.default
         (final: prev: {
           omniwm = final.callPackage ../../../pkgs/omniwm.nix { };
           ink = final.callPackage ../../../pkgs/ink.nix { };
           effectcraft = final.callPackage ../../../pkgs/effectcraft.nix { };
           souieba = final.callPackage ../../../pkgs/souieba.nix { };
+          rea = final.callPackage ../../../pkgs/rea.nix { };
+          plamonic = final.callPackage ../../../pkgs/plamonic.nix { };
+          gitea-cli = final.callPackage ../../../pkgs/gitea-cli.nix { };
           ollama = final.callPackage ../../../pkgs/ollama.nix {
             ollama = inputs.nixpkgs-unstable.legacyPackages.${final.stdenv.hostPlatform.system}.ollama;
           };
