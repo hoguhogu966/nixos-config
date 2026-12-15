@@ -557,11 +557,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796743100,
-        "narHash": "sha256-0GCs7rPEDdQvXzOaEASwpb0wX5DQph/UUWz3bav+jJU=",
+        "lastModified": 1797002875,
+        "narHash": "sha256-Q/FwCnaRqzSbQ2gsWdg3W3XmIW3tv58Fp8GEzWgvyw0=",
         "owner": "Kopuz-org",
         "repo": "kopuz",
-        "rev": "6b88b3d6bd7e3e4ac2ccc2ac3b1860e767c215b9",
+        "rev": "a921c6f4cc6220efd0caeb58ed7d73b7434df28d",
         "type": "github"
       },
       "original": {
