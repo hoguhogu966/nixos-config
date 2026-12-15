@@ -55,7 +55,7 @@ nix eval '.#darwinConfigurations.<host>.config.system.build.toplevel.drvPath'
 - Secrets use sops-nix: age keys per host in `.sops.yaml`, encrypted files in `secrets/`. No plaintext secrets in the repo.
 - Home Manager is embedded as a NixOS/darwin module (`useGlobalPkgs = true`). **Never run standalone `home-manager switch`.**
 - Niri config is raw KDL at `configs/niri/config.kdl`; validate with `niri validate -c configs/niri/config.kdl`.
-- CI (`.github/workflows/actions.yml`) runs an `eval` job on every push/PR that evaluates `toplevel.drvPath` for all hosts (zephyr excluded: its `color-dis-bot` path input only exists on that machine). The `build`/`build-darwin` jobs run only on pushes to `main`, `workflow_dispatch`, `update-flake-*`/`update-custom-packages` PRs, PRs touching `pkgs/` (auto-labeled `ci:build`), or PRs manually labeled `ci:build` — `build` and `build-darwin` build `saffron-ci` and `freesia-ci` respectively and are the reference build targets (their names are also matched by `update-flake.yml`'s `REQUIRED_CHECKS`).
+- CI (`.github/workflows/actions.yml`) runs an `eval` job on pushes to `main`, on pull request events, and on manual dispatch; it evaluates `toplevel.drvPath` for all hosts (zephyr excluded: its `color-dis-bot` path input only exists on that machine). The `build`/`build-darwin` jobs run only on pushes to `main`, `workflow_dispatch`, `update-flake-*`/`update-custom-packages` PRs, PRs touching `pkgs/` (auto-labeled `ci:build`), or PRs manually labeled `ci:build` — `build` and `build-darwin` build `saffron-ci` and `freesia-ci` respectively and are the reference build targets (their names are also matched by `update-flake.yml`'s `REQUIRED_CHECKS`).
 
 ## Home Manager package modules
 
