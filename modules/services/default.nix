@@ -19,7 +19,6 @@
     ./web/gitea
     ./web/linkding
     ./web/penpot
-    ./web/pydio
     ./web/vikunja
 
     # media

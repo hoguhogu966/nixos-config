@@ -11,7 +11,6 @@
     ./programs/herdr
     ./programs/yazi
     ./programs/gh
-    ./programs/fastfetch
     ./programs/tree
     ./programs/btop
     ./programs/ghq
@@ -19,13 +18,9 @@
     ./programs/fzf
     ./programs/ripgrep
     ./programs/leaf
-    ./programs/slack
     ./programs/emacs
-    ./programs/ink
     ./programs/nb
     ./programs/direnv
-    ./programs/late-sh
-    ./programs/appcleaner
     ./programs/rea
     ./programs/ollama
     ./programs/bat
@@ -34,6 +29,7 @@
     ./programs/ffmpeg
 
     # gui
+    ./programs/appcleaner
     ./programs/plamonic
     ./programs/brew/ghostty
     ./programs/karabiner-elements
@@ -52,11 +48,11 @@
     ./programs/vscodium
     ./programs/anki
     ./programs/brew/keycastr
+    ./programs/slack
 
     # utils
     ./programs/nh
     ./programs/dotfiles
-    ./programs/souieba
 
     # wm
     ./programs/omniwm
