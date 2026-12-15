@@ -1,13 +1,14 @@
 {
   self,
   inputs,
+  username,
   ...
 }:
 let
   inherit (inputs) nix-darwin nix-homebrew brew-nix homebrew-core homebrew-cask homebrew-bundle home-manager nixvim my-dotfiles;
 in
 nix-darwin.lib.darwinSystem {
-  specialArgs = { inherit self inputs; };
+  specialArgs = { inherit self inputs username; };
   modules = [
     ../freesia/configuration.nix
     home-manager.darwinModules.home-manager
@@ -57,6 +58,7 @@ nix-darwin.lib.darwinSystem {
           inherit
             inputs
             my-dotfiles
+            username
           ;
           nixvim-module = nixvim.homeModules.nixvim;
           device = "freesia";

@@ -1,5 +1,6 @@
 {
   inputs,
+  username,
   ...
 }:
 let
@@ -9,7 +10,7 @@ nixpkgs.lib.nixosSystem {
   system = "x86_64-linux";
   specialArgs = {
     device = "saffron";
-    inherit inputs;
+    inherit inputs username;
   };
   modules = [
     ./configuration.nix
@@ -48,6 +49,7 @@ nixpkgs.lib.nixosSystem {
           inherit
             inputs
             my-dotfiles
+            username
           ;
           device = "saffron";
           nixvim-module = nixvim.homeModules.nixvim;
