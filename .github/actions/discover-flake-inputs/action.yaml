@@ -73,6 +73,13 @@ runs:
             echo "  - $name (not in flake.lock, skipped)"
             continue
           fi
+          # Local path inputs (e.g. a checkout on one developer machine) cannot
+          # be updated here: `nix flake update` fails because the path does not
+          # exist on the runner.
+          if [ "$(jq -r --arg k "$node_key" '.locks.nodes[$k].locked.type // ""' <<<"$meta")" = "path" ]; then
+            echo "  - $name (path input, skipped)"
+            continue
+          fi
           if in_list "$name" "$SKIP_DELAY_INPUTS"; then skip=true; else skip=false; fi
           entry=$(jq -c --arg n "$name" --arg k "$node_key" --argjson skip "$skip" '
             .locks.nodes[$k] as $node
