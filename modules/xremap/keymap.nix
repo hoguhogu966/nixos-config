@@ -92,7 +92,7 @@
     remap = {
       Kp0 = "Shift-Equal";
       Menu-c = "C-Space";     # IME us
-      Menu-m = "C-BackSlash"; # IME jp
+      Menu-m = "C-Hiragana"; # IME jp
     };
   }
 ]
