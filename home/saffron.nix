@@ -53,7 +53,6 @@
     ./programs/gtk
     ./programs/udisk
     ./programs/dotfiles
-    ./programs/slurp
     ./programs/nil # nix language server
     ./programs/gnumake
     ./programs/usbutils
@@ -76,7 +75,6 @@
     ./programs/wireplumber
     ./programs/wireplumber/dell-display.nix
     ./programs/playerctl
-    ./programs/grim
     ./programs/xremap
     ./programs/brightnessctl
     ./programs/ddcutil
