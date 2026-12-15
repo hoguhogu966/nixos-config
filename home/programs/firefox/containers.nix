@@ -26,6 +26,7 @@ in
         "nlobby.nnn.ed.jp"
         "www.nnn.ed.nico"
         "app.slack.com"
+        "classroom.google.com"
       ]
     );
   };
