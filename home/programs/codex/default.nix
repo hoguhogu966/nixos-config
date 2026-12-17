@@ -8,9 +8,6 @@
 let
   codex = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.codex;
   readOpenCode = path: builtins.readFile (../opencode + path);
-  deniedPaths = import ../agent-denied-paths.nix;
-  isHomePath = lib.hasPrefix "~/";
-  deny = path: lib.nameValuePair path "deny";
   codexDirectory =
     if config.home.preferXdgDirectories then "${config.xdg.configHome}/codex" else ".codex";
   codexConfigFile =
@@ -37,16 +34,9 @@ in
       default_permissions = "project";
       permissions.project = {
         extends = ":workspace";
-        filesystem = builtins.listToAttrs (
-          map (path: deny (config.home.homeDirectory + lib.removePrefix "~" path)) (
-            builtins.filter isHomePath deniedPaths
-          )
-        ) // {
+        filesystem = {
           # Keep / read-only, and allow other projects under the home directory.
           "${config.home.homeDirectory}" = "write";
-          ":workspace_roots" = builtins.listToAttrs (
-            map deny (builtins.filter (path: !isHomePath path) deniedPaths)
-          );
         };
       };
       model_reasoning_summary = "concise";
