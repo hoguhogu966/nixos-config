@@ -17,6 +17,7 @@
     ./programs/zsh
     ./programs/atuin
     ./programs/herdr
+    ./programs/pentect
     ./programs/yazi
     ./programs/gh
     ./programs/emacs
