@@ -167,8 +167,9 @@ in
           hotkey-overlay.title = "Open a Terminal: ghostty";
         };
         "Mod+Space" = {
-          action = spawn "fuzzel";
-          hotkey-overlay.title = "Run an Application: fuzzel";
+          action = spawn "vicinae" "toggle";
+          repeat = false;
+          hotkey-overlay.title = "Toggle Vicinae";
         };
         "Super+Alt+L" = {
           action = spawn "swaylock";
