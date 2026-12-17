@@ -21,6 +21,7 @@
       eval "$(git wt --init zsh)"
       alias nixc='cd ~/nixos-config/'
       alias initpart='nix flake init -t github:hercules-ci/flake-parts'
+      alias pcdx='pentect codex --yolo'
       zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
       # g: 引数なし→ghq+fzfでリポジトリ選択してcd、引数あり→gitに転送

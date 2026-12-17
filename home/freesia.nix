@@ -55,6 +55,7 @@
     # utils
     ./programs/nh
     ./programs/dotfiles
+    ./programs/pentect
 
     # wm
     ./programs/omniwm

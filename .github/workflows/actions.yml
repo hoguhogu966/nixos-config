@@ -18,14 +18,27 @@ concurrency:
 
 jobs:
   # Evaluate the saffron, freesia, and zephyr system configurations.
-  eval:
-    runs-on: ubuntu-latest
+  eval-hosts:
+    name: eval (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: NixOS
+            runner: ubuntu-latest
+            hosts: nixosConfigurations.saffron
+          - platform: Darwin
+            # Kopuz realizes a Darwin source derivation during evaluation.
+            runner: macos-15
+            hosts: darwinConfigurations.freesia darwinConfigurations.zephyr
 
     steps:
       - uses: actions/checkout@v5
 
       - name: Free disk space
+        if: runner.os == 'Linux'
         run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
             /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost \
@@ -46,11 +59,12 @@ jobs:
             extra-substituters = https://siokonbu966.cachix.org https://kopuz.cachix.org https://nix-community.cachix.org https://ghostty.cachix.org https://niri.cachix.org https://lanzaboote.cachix.org https://cache.nixos-cuda.org
             extra-trusted-public-keys = siokonbu966.cachix.org-1:RrvzXSLjP8pq8fgMSeI62P5l19lLinBd5cYSF017pKg= kopuz.cachix.org-1:J2X3AnAYhKTJW5S3aCLoA1ckonQXVNZMQvhZA0YAufw= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= ghostty.cachix.org-1:QB389yTa6gTyneehvqG58y0WnHjQOqgnA+wBnpWWxns= niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964= lanzaboote.cachix.org-1:Nt9//zGmqkg1k5iu+B3bkj3OmHKjSw9pvf3faffLLNk= cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=
 
-      - name: Eval saffron, freesia, and zephyr
+      - name: Evaluate host configurations
+        env:
+          HOST_CONFIGURATIONS: ${{ matrix.hosts }}
         run: |
           set -uo pipefail
-          nixos_hosts=(saffron)
-          darwin_hosts=(freesia zephyr)
+          read -r -a hosts <<< "$HOST_CONFIGURATIONS"
           failed=()
 
           eval_host() {
@@ -65,14 +79,23 @@ jobs:
             echo "::endgroup::"
           }
 
-          for h in "${nixos_hosts[@]}"; do eval_host "nixosConfigurations.${h}"; done
-          for h in "${darwin_hosts[@]}"; do eval_host "darwinConfigurations.${h}"; done
+          for host in "${hosts[@]}"; do eval_host "$host"; done
 
           if [ "${#failed[@]}" -gt 0 ]; then
             echo "::error::eval failed: ${failed[*]}"
             exit 1
           fi
           echo "all selected hosts evaluated"
+
+  eval:
+    runs-on: ubuntu-latest
+    needs: eval-hosts
+    if: ${{ !cancelled() }}
+    steps:
+      - name: Check evaluation results
+        env:
+          EVAL_RESULT: ${{ needs.eval-hosts.result }}
+        run: test "$EVAL_RESULT" = success
 
   # Detects whether a PR touches pkgs/ (where eval cannot catch build
   # breakage) and applies the `ci:build` label so the build jobs below run.

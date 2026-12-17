@@ -28,6 +28,7 @@
     # utils
     ./programs/nh
     ./programs/dotfiles
+    ./programs/pentect
 
     # zephyr-specific
     ./programs/cloudflared
