@@ -60,11 +60,7 @@ in
     context = lib.concatStringsSep "\n\n" [
       (readOpenCode "/rules/worktree-policy.md")
       (readOpenCode "/rules/commit-convention.md")
-      ''
-        # Gitea
-
-        Follow the `gt` skill whenever asked to perform operations on Gitea.
-      ''
+      (readOpenCode "/rules/agent.md")
     ];
 
     skills = {
