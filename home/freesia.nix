@@ -1,4 +1,4 @@
-{ username, ... }:
+{ config, lib, username, ... }:
 {
   imports = [
     # cli
@@ -30,7 +30,7 @@
     ./programs/ffmpeg
 
     # gui
-    ./programs/brew/codex-app
+    ./programs/chatgpt
     ./programs/appcleaner
     ./programs/plamonic
     ./programs/brew/ghostty
@@ -69,6 +69,22 @@
     enable = true;
     launchd.enable = false;
   };
+
+  # Home Manager copies app bundles into ~/Applications with rsync. LaunchServices
+  # can scan a bundle while it is still being copied and cache it as
+  # "no-info.plist", which hides the app from Spotlight/Launchpad and breaks
+  # `open -a`. Re-register the copied apps once copyApps has finished.
+  home.activation.refreshCopiedApps = lib.hm.dag.entryAfter [ "copyApps" ] ''
+    appsDir="${config.home.homeDirectory}/Applications/Home Manager Apps"
+    if [[ -d "$appsDir" ]]; then
+      lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+      for app in "$appsDir"/*.app; do
+        if [[ -d "$app" ]]; then
+          run "$lsregister" -f "$app" >/dev/null 2>&1 || true
+        fi
+      done
+    fi
+  '';
 
   home = {
     username = username;
