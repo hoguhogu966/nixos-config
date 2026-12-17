@@ -30,6 +30,7 @@
 
     # gui
     ./programs/fuzzel
+    ./programs/vicinae
     ./programs/obs
     ./programs/ghostty
     ./programs/herdr-app
