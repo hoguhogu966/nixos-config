@@ -1,11 +1,9 @@
 [
   "~/.ssh/**"
-  "~/.config/gh/**"
   "~/.config/sops/**"
   "~/.aws/**"
   "~/.azure/**"
   "~/.config/gcloud/**"
-  "~/.config/gh/hosts.yml"
   "~/.git-credentials"
   "~/.netrc"
   ".env"
