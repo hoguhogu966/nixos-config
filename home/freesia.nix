@@ -6,6 +6,7 @@
     ./programs/nix-secure-enclave-key
     ./programs/nixvim
     ./programs/opencode
+    ./programs/codex
     ./programs/zsh
     ./programs/atuin
     ./programs/herdr

@@ -16,6 +16,7 @@
     # cli
     ./programs/git
     ./programs/opencode
+    ./programs/codex
     ./programs/direnv
     ./programs/tmux
     ./programs/zsh
