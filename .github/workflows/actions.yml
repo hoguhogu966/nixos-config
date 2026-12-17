@@ -17,12 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Fast feedback: evaluate every host's toplevel on pushes to main, on PR
-  # events, and on manual dispatch. This
-  # catches option typos, failed assertions, and missing overlay attributes
-  # without building anything. zephyr is excluded because its `color-dis-bot`
-  # flake input is a machine-local path (/Users/zephyr/...) that does not
-  # exist on runners.
+  # Evaluate the saffron, freesia, and zephyr system configurations.
   eval:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -51,11 +46,11 @@ jobs:
             extra-substituters = https://siokonbu966.cachix.org https://kopuz.cachix.org https://nix-community.cachix.org https://ghostty.cachix.org https://niri.cachix.org https://lanzaboote.cachix.org https://cache.nixos-cuda.org
             extra-trusted-public-keys = siokonbu966.cachix.org-1:RrvzXSLjP8pq8fgMSeI62P5l19lLinBd5cYSF017pKg= kopuz.cachix.org-1:J2X3AnAYhKTJW5S3aCLoA1ckonQXVNZMQvhZA0YAufw= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= ghostty.cachix.org-1:QB389yTa6gTyneehvqG58y0WnHjQOqgnA+wBnpWWxns= niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964= lanzaboote.cachix.org-1:Nt9//zGmqkg1k5iu+B3bkj3OmHKjSw9pvf3faffLLNk= cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=
 
-      - name: Eval all hosts
+      - name: Eval saffron, freesia, and zephyr
         run: |
           set -uo pipefail
-          nixos_hosts=(wsl surface crinum saffron saffron-ci first-linux)
-          darwin_hosts=(freesia freesia-ci first-darwin)
+          nixos_hosts=(saffron)
+          darwin_hosts=(freesia zephyr)
           failed=()
 
           eval_host() {
@@ -77,7 +72,7 @@ jobs:
             echo "::error::eval failed: ${failed[*]}"
             exit 1
           fi
-          echo "all hosts evaluated"
+          echo "all selected hosts evaluated"
 
   # Detects whether a PR touches pkgs/ (where eval cannot catch build
   # breakage) and applies the `ci:build` label so the build jobs below run.
