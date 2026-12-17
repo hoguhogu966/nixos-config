@@ -5,6 +5,7 @@
     ../../../modules/cachix
     ../../../modules/sops
     ../../../modules/services/atuin
+    ../../../modules/services/cloudflared
   ];
 
   environment.systemPackages = with pkgs; [
