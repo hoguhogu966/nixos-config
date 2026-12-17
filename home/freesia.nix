@@ -29,6 +29,7 @@
     ./programs/ffmpeg
 
     # gui
+    ./programs/brew/codex-app
     ./programs/appcleaner
     ./programs/plamonic
     ./programs/brew/ghostty

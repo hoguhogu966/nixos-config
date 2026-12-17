@@ -17,6 +17,7 @@
     ./programs/zsh
     ./programs/atuin
     ./programs/herdr
+    ./programs/pentect
     ./programs/yazi
     ./programs/gh
     ./programs/emacs
@@ -25,6 +26,7 @@
     ./programs/nb
     ./programs/wl-clipboard
     ./programs/rea
+    ./programs/codex
 
     # gui
     ./programs/fuzzel

@@ -11,27 +11,7 @@ let
           ];
       });
 
-  all_deniedPaths = [
-    "~/.ssh/**"
-    "~/.config/gh/**"
-    "~/.config/sops/**"
-    "~/.aws/**"
-    "~/.azure/**"
-    "~/.config/gcloud/**"
-    "~/.config/gh/hosts.yml"
-    "~/.git-credentials"
-    "~/.netrc"
-    ".env"
-    ".env.*"
-    "**/secrets/**"
-    "**/*.pem"
-    "**/*.key"
-    "**/*.p12"
-    "**/*.pfx"
-    "**/credentials*"
-    "**/*secret*"
-    "**/*token*"
-  ];
+  all_deniedPaths = import ../agent-denied-paths.nix;
 
   deniedPermissions = builtins.listToAttrs (
     map (path: {
