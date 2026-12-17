@@ -25,6 +25,7 @@
     ./programs/nb
     ./programs/wl-clipboard
     ./programs/rea
+    ./programs/codex
 
     # gui
     ./programs/fuzzel
