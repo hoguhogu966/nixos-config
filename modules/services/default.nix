@@ -9,12 +9,7 @@
 # a single-line change. These are Home Manager / darwin modules
 # (launchd.agents); they are only imported by hosts that actually run
 # the services (currently darwin zephyr, via home/zephyr.nix).
-#
-# Exception: dev/color-dis-bot pulls a flake input from a local path
-# (flake.nix: path:/Users/zephyr/...), so it is only imported when that
-# checkout exists. Without the guard, evaluating zephyr on any other
-# machine (or in CI) fails on the missing input.
-{ lib, ... }:
+{ device ? "saffron", isCI ? false, lib, ... }:
 {
   imports = [
     # shared helpers
@@ -37,6 +32,6 @@
     ./research/altero
     ./research/rustxng
   ]
-  # dev: only when the local checkout the flake input points at exists
-  ++ lib.optional (builtins.pathExists "/Users/zephyr/src/tool/color_dis_bot") ./dev/color-dis-bot;
+  # dev: color-dis-bot comes from a local checkout only present on zephyr.
+  ++ lib.optional (device == "zephyr" && !isCI) ./dev/color-dis-bot;
 }

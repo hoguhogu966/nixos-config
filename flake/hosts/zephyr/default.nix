@@ -1,4 +1,4 @@
-{ username, self, inputs, ... }:
+{ username, self, inputs, isCI ? false, ... }:
 let
   inherit (inputs) nix-darwin nix-homebrew homebrew-core homebrew-cask homebrew-bundle home-manager nixvim my-dotfiles sops-nix;
 in
@@ -41,7 +41,7 @@ nix-darwin.lib.darwinSystem {
         useUserPackages = true;
         backupFileExtension = "backup";
         extraSpecialArgs = {
-          inherit inputs my-dotfiles username;
+          inherit inputs my-dotfiles username isCI;
           device = "zephyr";
           nixvim-module = nixvim.homeModules.nixvim;
         };
