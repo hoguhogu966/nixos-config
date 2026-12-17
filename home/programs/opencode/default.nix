@@ -41,6 +41,8 @@ in
 
   xdg.configFile."opencode/rules/commit-convention.md".source =
     ./rules/commit-convention.md;
+  xdg.configFile."opencode/rules/worktree-policy.md".source =
+    ./rules/worktree-policy.md;
   xdg.configFile."opencode/AGENT.md".source = ./rules/agent.md;
 
   xdg.configFile."opencode/command/log.md".source = ./command/log.md;

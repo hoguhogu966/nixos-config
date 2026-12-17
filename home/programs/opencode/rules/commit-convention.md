@@ -36,14 +36,13 @@ Scope is optional. When used, pick the most relevant area of the repo, e.g.:
 
 ## Description
 
-- Use the imperative mood in English (e.g. `add`, `fix`, `update`, not `added`).
+- Write commit messages in English. Use the imperative mood in the description (e.g. `add`, `fix`, `update`).
 - Do not capitalize the first letter.
 - Do not end with a period.
 
 ## PR Titles
 
-PR titles **must** follow the same convention. This repo squash-merges, so the PR
-title becomes the commit subject.
+PR titles **must** follow the same convention.
 
 ## Bad Examples
 
