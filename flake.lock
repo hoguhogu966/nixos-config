@@ -1064,11 +1064,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794239668,
-        "narHash": "sha256-nNfcgNTfqNAF5m5Zcy3n5BPdbC0pa21oGjaxdK3btsk=",
+        "lastModified": 1796682589,
+        "narHash": "sha256-C5KA+lAE2aawNUGy68v729b0XNNGVBItGKLsaKaies8=",
         "owner": "Akagumi-Inc",
         "repo": "pentect",
-        "rev": "aa531e25cb48aacd7afcd769dbb31153816e3d56",
+        "rev": "608e30e151719ef0c16a18b8578a0e4a010f3371",
         "type": "github"
       },
       "original": {
