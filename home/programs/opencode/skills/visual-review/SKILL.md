@@ -1,6 +1,6 @@
 ---
 name: visual-review
-description: Capture and inspect local Playwright before/after screenshots for web UI changes. Use when preparing or updating a Gitea PR with visible changes, or when asked for a visual comparison, UI差分, or PRへのスクリーンショット添付. Works without an Actions runner.
+description: Capture and inspect local Playwright before/after screenshots for web UI changes. Use when preparing or updating a GitHub.com or Gitea PR with visible changes, or when asked for a visual comparison, UI差分, or PRへのスクリーンショット添付. Works without an Actions runner.
 ---
 
 # Local visual review
@@ -16,9 +16,38 @@ Keep preview setup on the developer side. Give the reviewer comparable images di
 - Use the same browser, viewport, locale, timezone, clock and synthetic API fixtures on both sides. Avoid real accounts, private data, external writes and secrets. Wait for the relevant content and fonts, disable animations and hide carets. Capture the affected state, such as an expanded menu, hover or validation error.
 - Inspect both images yourself. Check that the changed element is visible and that loading states, missing fonts or shifting data do not explain the difference. Recheck unexpected differences. If an expected change is missing, target the correct interaction or scroll position. Report missing captures explicitly. For a new screen, label any unavailable baseline honestly.
 
+## Choose the PR host
+
+Use the target PR URL or base repository to choose GitHub.com (`gh`) or Gitea (`gt`), especially when pushing from a fork. Confirm the intended repository, PR, author and head. Only publish when the user authorized PR creation or updating that PR. If CI already posted equivalent images for this head, avoid a duplicate.
+
+## Publish on GitHub.com with gh
+
+1. Check `gh auth status --hostname github.com` and `gh pr comment --help` for `--attach`. If unavailable, keep the images local and report the limitation. Never silently switch to public image hosting or commit screenshots. Set `repo` to the base OWNER/REPO and `pr` to the PR number. For an authorized new PR, use `gh pr create -R "$repo" --base "$base" --head "$head" --title "$title" --body-file "$body"` first. For a fork use OWNER:BRANCH as the head. Keep existing descriptions intact.
+2. Check `gh pr view "$pr" -R "$repo" --json url,headRefOid,author` against the captured revision. Inspect all conversation comments with `gh api --hostname github.com --paginate "repos/$repo/issues/$pr/comments?per_page=100" --jq '.[] | {id,author:.user.login,body,html_url}'`. Identify your own comments using `gh api --hostname github.com user --jq .login`. Skip an equivalent preview. If no changes remain, update an outdated marked preview with a text-only result.
+3. In the directory containing the inspected PNGs, prepare `preview.md` with the marker as its first line, the actual compared SHAs, a short description and only affected rows. Use the same relative paths in Markdown and flags so gh rewrites the references to uploaded assets.
+
+   ```markdown
+   <!-- local-visual-review -->
+   Mobile RSS toolbar · BASE → HEAD
+
+   Before | After
+   --- | ---
+   ![Before](./before.png) | ![After](./after.png)
+   ```
+
+4. Recheck the head and latest own comment immediately before writing. For a new preview run:
+
+   ```sh
+   gh pr comment "$pr" -R "$repo" --body-file ./preview.md \
+     --attach ./before.png --attach ./after.png
+   ```
+
+   For a combined Before / After sheet, reference and attach it once. Add `--edit-last` only if your latest comment is the marked preview. If a later unrelated comment exists, leave it intact and post a new marked preview for the new revision. Never blindly edit the last comment.
+5. Read back the saved comment using the paginated query above. Verify the head SHA and each expected remote image reference, with no local paths or duplicate attachments. Check for partial success before retrying. Return the comment URL and disclose any missing images or unverified rendering.
+
 ## Publish on Gitea
 
-Follow the gt skill and use the existing local login. Confirm the intended repository, PR, author and head. Only publish when the user authorized PR creation or updating that PR. If CI already posted equivalent images for this head, avoid a duplicate.
+Follow the gt skill and use the existing local login.
 
 1. For a new PR, create it with the requested title and body using gt. For an existing PR, keep its description intact. Use one dedicated comment beginning with `<!-- local-visual-review -->`. Locate it via `gt pr comment list "$pr" --no-input -L 1000 --json id,author,body`. Reuse only the authenticated user's own marked comment.
 2. Upload inspected PNGs to the PR with `gt pr attachment upload "$pr" "$file" --name "$unique_name" --no-input --json id,name,url`. Include the short head SHA, scene and viewport in filenames. Reuse matching uploads on retries after checking the attachment list. Respect instance limits. Never embed local paths, credentials or expiring authenticated URLs.
