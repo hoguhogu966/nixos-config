@@ -15,6 +15,15 @@
   # Self-hosted atuin sync server; see modules/services/atuin.
   services.atuin-server.enable = true;
 
+  power.sleep.computer = "never";
+
+  # Idle sleep prevention alone does not cover a return to sleep after DarkWake.
+  launchd.daemons.keep-awake.serviceConfig = {
+    Label = "local.zephyr.keep-awake";
+    ProgramArguments = [ "/usr/bin/caffeinate" "-is" ];
+    KeepAlive = true;
+  };
+
   nix.settings.experimental-features = "nix-command flakes";
 
   # Set Git commit hash for darwin-version.
