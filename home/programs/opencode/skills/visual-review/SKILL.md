@@ -1,6 +1,6 @@
 ---
 name: visual-review
-description: Capture and inspect local Playwright before/after screenshots for web UI changes. Use when preparing or updating a GitHub.com or Gitea PR with visible changes, or when asked for a visual comparison, UI差分, or PRへのスクリーンショット添付. Works without an Actions runner.
+description: Capture and inspect before-and-after screenshots of affected web UI screens with Playwright locally. Use when preparing or updating a GitHub.com or Gitea PR with visible changes, comparing UI changes, or attaching screenshots to a PR. No Actions runner required.
 ---
 
 # Local visual review
