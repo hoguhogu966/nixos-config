@@ -65,6 +65,7 @@ in
 
     skills = {
       gt = ../opencode/skills/gt;
+      visual-review = ../opencode/skills/visual-review;
       writing-style = ../opencode/skills/writing-style;
       yomiyasu = inputs.yomiyasu.outPath + "/skills/yomiyasu";
       security-audit = inputs.security-audit.outPath + "/skills/security-audit";
