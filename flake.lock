@@ -23,11 +23,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797356066,
-        "narHash": "sha256-If5JSheERA6Q+J6n1mQ1JI5yNIsoc9Wt802wrlCWN6M=",
+        "lastModified": 1797444922,
+        "narHash": "sha256-rCL0dJXleMs/UkrWJCOCB4vkPKTqqGUSvtfUpOevpEs=",
         "owner": "Wyze3306",
         "repo": "BedrockOnLinux",
-        "rev": "eb3c36bf158ae0eaab2a8502c902adee351d446f",
+        "rev": "29d534492c798789b11df4f13be8faf4a5c15280",
         "type": "github"
       },
       "original": {
