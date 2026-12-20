@@ -1300,11 +1300,11 @@
     "security-audit": {
       "flake": false,
       "locked": {
-        "lastModified": 1797333283,
-        "narHash": "sha256-8Pugij367uxC27D2YjMhm01dzShD7MztH8roxtq3LRc=",
+        "lastModified": 1797430242,
+        "narHash": "sha256-8Yb/+bbFfbwg5OQdQAMkIwhsqme8i1/58flnPYahq/s=",
         "owner": "cloudflare",
         "repo": "security-audit-skill",
-        "rev": "8304034de403082b389a20eeef0e19ad4bc2078c",
+        "rev": "0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9",
         "type": "github"
       },
       "original": {
