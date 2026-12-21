@@ -10,7 +10,7 @@
   '';
 
   systemd.services.alc897-noise-fix = {
-    description = "Disable unused ALC897 microphone input gain";
+    description = "Disable ALC897 microphone playback monitoring";
     wantedBy = [ "multi-user.target" ];
     after = [ "sound.target" ];
 
@@ -34,10 +34,6 @@
       # Wait until every control we touch is present so set -eu can never
       # abort halfway and leave the fix partially applied.
       ready() {
-        $AMIXER -c "$CARD" sget 'Rear Mic Boost' >/dev/null 2>&1 &&
-        $AMIXER -c "$CARD" sget 'Front Mic Boost' >/dev/null 2>&1 &&
-        $AMIXER -c "$CARD" sget 'Line Boost' >/dev/null 2>&1 &&
-        $AMIXER -c "$CARD" sget 'Capture' >/dev/null 2>&1 &&
         $AMIXER -c "$CARD" sget 'Rear Mic' >/dev/null 2>&1
       }
 
@@ -51,13 +47,7 @@
         sleep 1
       done
 
-      # Disable unused microphone amplification
-      $AMIXER -c "$CARD" sset 'Rear Mic Boost' 0
-      $AMIXER -c "$CARD" sset 'Front Mic Boost' 0
-      $AMIXER -c "$CARD" sset 'Line Boost' 0
-
-      # Disable unused recording input
-      $AMIXER -c "$CARD" sset 'Capture' 0
+      # Disable microphone playback monitoring without changing capture gain.
       $AMIXER -c "$CARD" sset 'Rear Mic' mute
     '';
   };
