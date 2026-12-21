@@ -1,0 +1,24 @@
+ingress:
+  - hostname: zephyr.ns-siokon.f5.si
+    path: /pair*
+    service: http://localhost:5000
+
+  - hostname: gitea.siokon.net
+    service: http://localhost:50001
+
+  - hostname: gitea.ns-siokon.f5.si
+    service: http://localhost:50001
+
+  - hostname: penpot.siokon.net
+    service: http://localhost:9002
+
+  - hostname: penpot.ns-siokon.f5.si
+    service: http://localhost:9002
+
+  - hostname: startpage.ns-siokon.f5.si
+    service: http://localhost:8888
+
+  - hostname: zephyr.ns-siokon.f5.si
+    service: http://localhost:3000
+
+  - service: http_status:404
