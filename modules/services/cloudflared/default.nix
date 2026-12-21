@@ -25,7 +25,7 @@ in
       "${pkgs.cloudflared}/bin/cloudflared"
       "tunnel"
       "--config"
-      "/etc/cloudflared/config.yml"
+      (toString (pkgs.writeText "cloudflared.yml" (builtins.readFile ./ingress.yml)))
       "--credentials-file"
       credentials
       "run"

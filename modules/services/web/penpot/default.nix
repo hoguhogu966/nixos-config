@@ -16,7 +16,7 @@ let
     PENPOT_FLAGS = "disable-email-verification disable-registration enable-smtp enable-prepl-server enable-mcp";
   };
   penpotPublicUri = {
-    PENPOT_PUBLIC_URI = "https://penpot.ns-siokon.f5.si";
+    PENPOT_PUBLIC_URI = "https://penpot.siokon.net";
   };
   penpotHttpBodySize = {
     PENPOT_HTTP_SERVER_MAX_BODY_SIZE = "367001600";
