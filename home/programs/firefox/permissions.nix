@@ -6,6 +6,8 @@ let
   shortcutAllowOrigins = [
     "https://docs.google.com"
     "https://www.figma.com"
+    "https://penpot.ns-siokon.f5.si"
+    "https://penpot.siokon.net"
   ];
 
   # Per-permission allow lists for the enterprise policies below. Entries
