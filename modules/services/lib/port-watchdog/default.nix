@@ -1,4 +1,4 @@
-# Periodic health check for docker compose services' published ports.
+# Periodic health check for docker container services' published ports.
 #
 # colima/lima forwards container ports to the host over ssh. When that
 # forward fails at container start (host port already bound by another
@@ -6,14 +6,14 @@
 # logs a warning and NEVER retries, so the service silently becomes
 # unreachable from outside until the container happens to be recreated.
 #
-# This agent checks every published host port of every running compose
+# This agent checks every published host port of every running managed
 # container; if one is not reachable, it restarts the container, which
 # triggers lima to re-add the forward. A per-container failure counter
 # (reset on success) caps restarts at 3 in a row so a genuinely
 # unbindable port cannot cause a restart loop.
 { config, pkgs, lib, ... }:
 let
-  checkScript = pkgs.writeShellScript "compose-port-watchdog-check" ''
+  checkScript = pkgs.writeShellScript "container-port-watchdog-check" ''
     export DOCKER_HOST="''${DOCKER_HOST:-unix://$HOME/.colima/default/docker.sock}"
 
     # colima may still be starting (e.g. right after login); give up
@@ -27,11 +27,11 @@ let
       elapsed=$((elapsed + 5))
     done
 
-    state_dir="$HOME/.cache/compose-port-watchdog"
+    state_dir="$HOME/.cache/container-port-watchdog"
     mkdir -p "$state_dir"
 
     ${pkgs.docker-client}/bin/docker ps \
-      --filter label=com.docker.compose.project \
+      --filter label=nix.project \
       --format '{{.Names}}' |
     while IFS= read -r container; do
       published="$(${pkgs.docker-client}/bin/docker port "$container" 2>/dev/null || true)"
@@ -81,14 +81,14 @@ EOF
   '';
 in
 {
-  launchd.agents."compose-port-watchdog" = {
+  launchd.agents."container-port-watchdog" = {
     enable = true;
     config = {
       Program = "${checkScript}";
       RunAtLoad = true;
       StartInterval = 300;
-      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/compose-port-watchdog.log";
-      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/compose-port-watchdog.err.log";
+      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/container-port-watchdog.log";
+      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/container-port-watchdog.err.log";
     };
   };
 }
