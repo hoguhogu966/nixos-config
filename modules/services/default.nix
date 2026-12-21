@@ -1,5 +1,5 @@
 # Tool services managed from ~/src/tool — grouped by genre:
-#   web/       self-hosted web apps (gitea, linkding, penpot, pydio, vikunja)
+#   web/       self-hosted web apps (fuka, gitea, linkding, penpot, pydio, vikunja)
 #   media/     media servers (jellyfin)
 #   files/     file transfer and sharing (samba)
 #   research/  knowledge bases and search (altero, rustxng)
@@ -22,6 +22,7 @@
     ./lib/port-watchdog
 
     # web
+    ./web/fuka
     ./web/gitea
     ./web/linkding
     ./web/penpot

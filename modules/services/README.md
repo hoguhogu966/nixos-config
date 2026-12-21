@@ -4,7 +4,7 @@
 
 | ジャンル | サービス |
 |---|---|
-| `web/` | gitea, linkding, penpot, pydio, vikunja |
+| `web/` | fuka, gitea, linkding, penpot, pydio, vikunja |
 | `media/` | jellyfin (madia_server) |
 | `files/` | samba |
 | `research/` | altero (zotero連携), rustxng (メタ検索) |
@@ -49,3 +49,15 @@
 
 `~/Library/Logs/containers-<name>.log` (標準出力) と
 `containers-<name>.err.log` (標準エラー)、bot は `color-dis-bot{,.err}.log`。
+
+## fuka（風化）
+
+zephyr では事前に非公開リポジトリを取得する。
+
+```sh
+git clone ssh://git@gitea_ssh.ns-siokon.f5.si:2222/crocus/fuka.git ~/src/tool/fuka
+```
+
+Cloudflare Tunnel 経由で https://fuka.siokon.net/ に公開する。接続先は http://127.0.0.1:50321/ 。DB は
+`~/.local/share/fuka/letters.sqlite`、ログは `~/Library/Logs/fuka{,.err}.log`。
+ソース更新後は `launchctl kickstart -k user/$(id -u)/org.nix-community.home.fuka` で再起動する。

@@ -3,6 +3,9 @@ ingress:
     path: /pair*
     service: http://localhost:5000
 
+  - hostname: fuka.siokon.net
+    service: http://127.0.0.1:50321
+
   - hostname: gitea.siokon.net
     service: http://localhost:50001
 
