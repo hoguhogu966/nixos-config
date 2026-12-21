@@ -2,6 +2,7 @@
 {
   imports = [
     # cli
+    ./programs/proton-pass-cli
     ./programs/git
     ./programs/nixvim
     ./programs/nh
@@ -29,6 +30,7 @@
     ./programs/codex
 
     # gui
+    ./programs/proton-pass
     ./programs/fuzzel
     ./programs/vicinae
     ./programs/obs
