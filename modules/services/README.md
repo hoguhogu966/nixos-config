@@ -13,35 +13,27 @@
 有効/無効は `modules/services/default.nix` で**サービス単位** (ディレクトリ単位では
 ない) で指定する。外したいサービスはその import 行を削除して rebuild する。
 
-**注意**: import を削除して rebuild しても起動済みコンテナは止まらない
-(ヘルパーは `up --detach` のみで、エージェント削除は shutdown を行わない)。
-止める場合は rebuild 後に手動で (colima の socket と .env が必要なサービスは
-同じ `--env-file` を付けて):
+## コンテナ管理
 
-```bash
-DOCKER_HOST=unix://$HOME/.colima/default/docker.sock \
-  docker compose --project-name <name> stop
-```
+`lib/containers.nix` が `services.containerProjects.<project>.containers.<service>`
+を受け取り、プロジェクトごとに launchd エージェントを生成する。
+ログイン時と30分ごとに Colima の Docker に接続する。
+`dependsOn` は起動順を指定し、`waitHealthy` は依存先が healthy になるまで最大180秒待つ。
 
-コンテナは削除されず保持されるので、再び有効化したときに再利用できる。
+初回は同名で Compose の project と service ラベルが一致するコンテナを順次置き換える。
+各サービスに一時停止が発生するため、事前にデータをバックアップする。
+ネットワークと名前付きボリュームは従来のプロジェクト接頭辞を付けて再利用する。
+コンテナの書き込み層と匿名ボリュームの内容は引き継がない。
+旧 Compose の自動起動と併用しない。
 
-## 仕組み
-
-- 各サービスは `lib/compose.nix` 経由で
-  - compose 定義を **Nix attrset で書き**、`pkgs.writers.writeYAML` で YAML 生成
-  - launchd ユーザーエージェントを登録し、ログイン時 (colima 起動待ち後) に
-    `docker compose up -d --remove-orphans` を実行、以後 30 分間隔で再適用
-- Docker エンジンは colima (`unix://$HOME/.colima/default/docker.sock`)。
-  変える場合は `lib/compose.nix` の `DOCKER_HOST` を修正する。
-- プロジェクト名は既存の compose と同じ (`gitea` / `madia_server` / `penpot` /
-  `samba` / `vikunja` / `altero` / `rustxng` / `linkding` / `pydio`) ので、
-  既存コンテナ・ボリュームはそのまま引き継がれる。
+以降は起動引数や環境変数の変更時に再作成し、停止中なら起動する。
+同じタグのイメージは自動更新しない。import を外しても既存コンテナは残る。
+対象は `docker ps -a --filter label=nix.project=<project>` で確認できる。
 
 ## シークレット
 
-平文シークレットはこのリポジトリに置かない (AGENTS.md 規約)。YAML 内では
-`${VAR}` を使い、値はリポジトリ外の `~/src/tool/<service>/.env` から
-`--env-file` で渡す:
+`envFile` は実行時の変数展開に使い、`environmentFiles` はコンテナに渡す。
+.env 内での変数展開は行わない。秘密値は Nix に直接書かない。
 
 | サービス | .env | 必要な変数 |
 |---|---|---|
@@ -55,14 +47,5 @@ DOCKER_HOST=unix://$HOME/.colima/default/docker.sock \
 
 ## ログ
 
-`~/Library/Logs/compose-<name>.log` (標準出力) と
-`compose-<name>.err.log` (標準エラー)、bot は `color-dis-bot{,.err}.log`。
-
-## 移行時の注意
-
-- `rustxng` は以前 `docker run` で単独起動していたため、compose 化する前に
-  一度 `docker rm -f rustxng` が必要。
-- 手動起動していた color-dis-bot (node プロセス) は switch 後に一度止める
-  (launchd が `KeepAlive` で自分のインスタンスを維持する)。
-- `~/src/tool` に残る旧 compose ファイルは参照されなくなる。移行確認後に
-  削除するか、バックアップとして残す。
+`~/Library/Logs/containers-<name>.log` (標準出力) と
+`containers-<name>.err.log` (標準エラー)、bot は `color-dis-bot{,.err}.log`。

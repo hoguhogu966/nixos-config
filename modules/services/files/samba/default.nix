@@ -2,22 +2,18 @@
 # mounted read-only by the Jellyfin container.
 { config, ... }:
 {
-  imports = [
-    (import ../../lib/compose.nix {
+  services.containerProjects.samba = {
+
+    containers.samba = {
+      image = "ghcr.io/ensody/samba:latest";
       name = "samba";
-      compose = {
-        services.samba = {
-          image = "ghcr.io/ensody/samba:latest";
-          container_name = "samba";
-          restart = "unless-stopped";
-          ports = [ "445:445" ];
-          volumes = [
-            "${config.home.homeDirectory}/src/tool/samba/data:/data/share"
-            "${config.home.homeDirectory}/src/tool/samba/conf:/conf"
-            "${config.home.homeDirectory}/src/tool/samba/state:/var/lib/samba"
-          ];
-        };
-      };
-    })
-  ];
+      restart = "unless-stopped";
+      ports = [ "445:445" ];
+      volumes = [
+        "${config.home.homeDirectory}/src/tool/samba/data:/data/share"
+        "${config.home.homeDirectory}/src/tool/samba/conf:/conf"
+        "${config.home.homeDirectory}/src/tool/samba/state:/var/lib/samba"
+      ];
+    };
+  };
 }
