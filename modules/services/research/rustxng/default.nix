@@ -2,8 +2,10 @@
 # Keep the Japanese search defaults when running the upstream image.
 { config, ... }:
 {
-  imports = [
-    (import ../../lib/compose.nix {
+  services.containerProjects.rustxng = {
+
+    containers.rustxng = {
+      image = "ghcr.io/sahenjp/rustxng:latest";
       name = "rustxng";
       compose = {
         services.rustxng = {

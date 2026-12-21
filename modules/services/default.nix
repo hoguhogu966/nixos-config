@@ -18,6 +18,7 @@
 {
   imports = [
     # shared helpers
+    ./lib/containers.nix
     ./lib/port-watchdog
 
     # web
