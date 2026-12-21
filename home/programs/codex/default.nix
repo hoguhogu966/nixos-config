@@ -73,6 +73,7 @@ in
       web-animation-css-animations =
         inputs.css-animations.outPath
         + "/dist/plugins/web-animation-css-animations/skills/web-animation-css-animations";
+      accessibility = inputs.web-quality-skills.outPath + "/skills/accessibility";
       frontend-design = inputs.anthropic-skills.outPath + "/skills/frontend-design";
       skill-creator = inputs.anthropic-skills.outPath + "/skills/skill-creator";
     };
