@@ -2,6 +2,7 @@
 {
   imports = [
     # cli
+    ./programs/proton-pass-cli
     ./programs/git
     ./programs/nix-secure-enclave-key
     ./programs/nixvim
@@ -30,6 +31,7 @@
     ./programs/ffmpeg
 
     # gui
+    ./programs/proton-pass
     ./programs/chatgpt
     ./programs/appcleaner
     ./programs/plamonic
