@@ -96,6 +96,10 @@
       url = "github:cloudflare/security-audit-skill";
       flake = false;
     };
+    web-quality-skills = {
+      url = "github:addyosmani/web-quality-skills";
+      flake = false;
+    };
     anthropic-skills = {
       url = "github:anthropics/skills";
       flake = false;

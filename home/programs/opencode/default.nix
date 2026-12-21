@@ -28,6 +28,10 @@ let
     mkdir -p $out/web-animation-css-animations
     cp -r ${inputs.css-animations}/dist/plugins/web-animation-css-animations/skills/web-animation-css-animations/. $out/web-animation-css-animations/
   '';
+  accessibilitySkill = pkgs.runCommand "accessibility-skill" { } ''
+    mkdir -p $out
+    cp -r ${inputs.web-quality-skills}/skills/accessibility $out/
+  '';
   anthropicSkills = pkgs.runCommand "anthropic-skills" { } ''
     mkdir -p $out
     cp -r ${inputs.anthropic-skills}/skills/frontend-design $out/
@@ -96,6 +100,7 @@ in
         "${./skills}"
         "${cssBestPracticesSkill}"
         "${cssAnimationsSkill}"
+        "${accessibilitySkill}"
         "${anthropicSkills}"
       ] ++ pkgs.lib.optionals (pkgs ? rea) [
         "${pkgs.rea}/lib/node_modules/rea-agents/skills"

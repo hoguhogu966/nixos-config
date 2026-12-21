@@ -1187,6 +1187,7 @@
         "pentect": "pentect",
         "security-audit": "security-audit",
         "sops-nix": "sops-nix",
+        "web-quality-skills": "web-quality-skills",
         "xremap-flake": "xremap-flake",
         "xwayland-satellite": "xwayland-satellite",
         "yomiyasu": "yomiyasu"
@@ -1385,6 +1386,22 @@
       "original": {
         "owner": "pyproject-nix",
         "repo": "uv2nix",
+        "type": "github"
+      }
+    },
+    "web-quality-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787605653,
+        "narHash": "sha256-RW+30OFUYxNO/SqPJ/bmwAn965GOoxjeuKBMFBtESHE=",
+        "owner": "addyosmani",
+        "repo": "web-quality-skills",
+        "rev": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+        "type": "github"
+      },
+      "original": {
+        "owner": "addyosmani",
+        "repo": "web-quality-skills",
         "type": "github"
       }
     },
