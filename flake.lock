@@ -504,11 +504,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1798026111,
-        "narHash": "sha256-Sk7xqEZg5OzQIWrfnKUhPE1mShWrixcos0xB3rOjPFs=",
+        "lastModified": 1798110555,
+        "narHash": "sha256-TZDEOI+Pg9ijJesXX4A8BZtTMjGvhhNZAKc+smtLQ18=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "5c2e75ac0d0b860bb83c467e8a5c6ab133d2b32e",
+        "rev": "e9a8399f36659eb37daf323b8fe8525baaa9e926",
         "type": "github"
       },
       "original": {
