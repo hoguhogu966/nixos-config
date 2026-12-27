@@ -4,7 +4,7 @@
 
 | ジャンル | サービス |
 |---|---|
-| `web/` | fuka, gitea, linkding, penpot, pydio, vikunja |
+| `web/` | fuka, gitea, linkding, penpot, pydio, startpage, vikunja |
 | `media/` | jellyfin (madia_server) |
 | `files/` | samba |
 | `research/` | altero (zotero連携), rustxng (メタ検索) |
@@ -61,3 +61,10 @@ git clone ssh://git@gitea_ssh.ns-siokon.f5.si:2222/crocus/fuka.git ~/src/tool/fu
 Cloudflare Tunnel 経由で https://fuka.siokon.net/ に公開する。接続先は http://127.0.0.1:50321/ 。DB は
 `~/.local/share/fuka/letters.sqlite`、ログは `~/Library/Logs/fuka{,.err}.log`。
 ソース更新後は `launchctl kickstart -k user/$(id -u)/org.nix-community.home.fuka` で再起動する。
+
+## Startpage
+
+`~/src/gitea/startpage` の `.env`、`data/`、`config/` を利用する。
+初回は同ディレクトリで `docker build -t startpage-startpage:latest .` を実行する。
+起動は Nix の launchd エージェントに任せ、Compose の up は実行しない。
+動作確認先は http://127.0.0.1:8888/ 。
