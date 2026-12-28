@@ -4,7 +4,7 @@
     autostart = false;
     privateKeyFile = "/Users/${username}/.config/wireguard/privatekey";
     address = [
-      "10.10.0.3/32"
+      "10.10.0.4/32"
     ];
 
     peers = [
