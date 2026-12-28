@@ -31,8 +31,8 @@ in
   ];
 
   xdg.dataFile = {
-    "vicinae/scripts/quick-discord.py" = quickPost "discord" "discord-webhook" "独り言を Discord (cro) に投稿" [ "discord" "post" ];
-    "vicinae/scripts/quick-discord-2.py" = quickPost "discord" "discord-webhook-2" "独り言を Discord (sio) に投稿" [ "discord2" "sio" ];
+    "vicinae/scripts/quick-discord.py" = quickPost "discord" "discord-webhook-2" "独り言を Discord (cro) に投稿" [ "discord" "post" ];
+    "vicinae/scripts/quick-discord-2.py" = quickPost "discord" "discord-webhook" "独り言を Discord (sio) に投稿" [ "discord2" "sio" ];
     "vicinae/scripts/quick-clipboard.py" = quickPost "clipboard" "" "独り言をコピー" [ "copy" "clipboard" ];
   };
 }
