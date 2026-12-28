@@ -29,7 +29,7 @@
   programs.obs-studio.enableVirtualCamera = true;
 
   # Use kbuild to sign both VMware modules and install their .ko.cer files.
-  boot.kernelPackages = pkgs.linuxPackages_latest.extend (final: prev: {
+  boot.kernelPackages = pkgs.linuxPackages_7_4.extend (final: prev: {
     vmware = prev.vmware.overrideAttrs {
       installPhase = ''
         runHook preInstall
