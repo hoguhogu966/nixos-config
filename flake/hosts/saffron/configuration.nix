@@ -11,6 +11,7 @@
     ../../../modules/sops
     ../../../modules/vr
     ../../../modules/audio
+    ../../../modules/network/wireguard/saffron.nix
   ]
   ++ lib.optionals (!isCI) [
     ../../../modules/secureboot.nix

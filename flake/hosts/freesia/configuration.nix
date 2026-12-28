@@ -3,6 +3,7 @@
   imports = [
     ./brew.nix
     ../../../modules/font.nix
+    ../../../modules/network/wireguard/freesia.nix
   ];
 
   environment.systemPackages = with pkgs; [
