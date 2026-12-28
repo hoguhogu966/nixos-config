@@ -6,6 +6,7 @@
     ../../../modules/sops
     ../../../modules/services/atuin
     ../../../modules/services/cloudflared
+    ../../../modules/network/wireguard/zephyr.nix
   ];
 
   environment.systemPackages = with pkgs; [
