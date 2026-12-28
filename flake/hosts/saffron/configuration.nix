@@ -24,11 +24,6 @@
   programs.wireshark.package = pkgs.wireshark;
   users.users.${username}.extraGroups = lib.optionals (!isCI) [ "docker" "wireshark" ];
 
-  networking.interfaces.enp10s0.ipv4.addresses = [{
-    address = "192.168.0.92";
-    prefixLength = 24;
-  }];
-
   hardware.brillo.enable = true;
   hardware.i2c.enable = true;
   programs.obs-studio.enableVirtualCamera = true;

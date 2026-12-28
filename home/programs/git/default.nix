@@ -63,7 +63,7 @@ in
       };
       column.ui = "auto";
       branch.sort = "-committerdate";
-      help.autocorrect = "prompt";
+      help.autocorrect = "never";
       rerere = {
         enabled = true;
         autoupdate = true;
