@@ -1,6 +1,6 @@
 { config, pkgs, ... }:
 let
-  quickPost = destination: title: keywords: {
+  quickPost = destination: webhook: title: keywords: {
     executable = true;
     text = ''
       #!${pkgs.python3}/bin/python3
@@ -12,7 +12,7 @@ let
 
       ${builtins.readFile ./quick-post.py}
 
-      WEBHOOK = Path(${builtins.toJSON config.xdg.configHome}) / "vicinae/discord-webhook"
+      WEBHOOK = Path(${builtins.toJSON config.xdg.configHome}) / "vicinae/${webhook}"
       WL_COPY = "${pkgs.wl-clipboard}/bin/wl-copy"
       main("${destination}")
     '';
@@ -25,7 +25,8 @@ in
   };
 
   xdg.dataFile = {
-    "vicinae/scripts/quick-discord.py" = quickPost "discord" "独り言を Discord に投稿" [ "discord" "post" ];
-    "vicinae/scripts/quick-clipboard.py" = quickPost "clipboard" "独り言をコピー" [ "copy" "clipboard" ];
+    "vicinae/scripts/quick-discord.py" = quickPost "discord" "discord-webhook" "独り言を Discord に投稿" [ "discord" "post" ];
+    "vicinae/scripts/quick-discord-2.py" = quickPost "discord" "discord-webhook-2" "独り言を Discord_sio に投稿" [ "discord2" "sio" ];
+    "vicinae/scripts/quick-clipboard.py" = quickPost "clipboard" "" "独り言をコピー" [ "copy" "clipboard" ];
   };
 }

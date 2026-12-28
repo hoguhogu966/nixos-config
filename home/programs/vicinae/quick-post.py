@@ -15,7 +15,7 @@ def post_discord(message):
     try:
         url = WEBHOOK.read_text().strip()
     except FileNotFoundError:
-        print("未設定です。Webhook URL を ~/.config/vicinae/discord-webhook に保存してください")
+        print(f"未設定です。Webhook URL を {WEBHOOK} に保存してください")
         return
 
     if not re.fullmatch(r"https://(?:ptb\.)?discord\.com/api/webhooks/[0-9]+/[\w.-]+", url):
