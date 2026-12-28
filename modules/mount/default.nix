@@ -1,7 +1,7 @@
 {...}:
 {
   fileSystems."/mnt/share" = {
-    device = "//192.168.0.73/share";
+    device = "//192.168.0.71/share";
     fsType = "cifs";
 
     options = [
