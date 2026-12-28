@@ -171,6 +171,11 @@ in
           repeat = false;
           hotkey-overlay.title = "Toggle Vicinae";
         };
+        "Mod+Shift+Space" = {
+          action = spawn "vicinae" "cmd" "launch" "scripts:quick-discord.py";
+          repeat = false;
+          hotkey-overlay.title = "Post to Discord";
+        };
         "Super+Alt+L" = {
           action = spawn "swaylock";
           hotkey-overlay.title = "Lock the Screen: swaylock";
