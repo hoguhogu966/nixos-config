@@ -13,6 +13,7 @@ let
       ${builtins.readFile ./quick-post.py}
 
       WEBHOOK = Path(${builtins.toJSON config.xdg.configHome}) / "vicinae/${webhook}"
+      VICINAE = "${config.programs.vicinae.package}/bin/vicinae"
       WL_COPY = "${pkgs.wl-clipboard}/bin/wl-copy"
       main("${destination}")
     '';
@@ -23,6 +24,11 @@ in
     enable = true;
     systemd.enable = true;
   };
+
+  systemd.user.services.vicinae.Service.Environment = [
+    "QT_IM_MODULE=fcitx"
+    "QT_PLUGIN_PATH=${pkgs.qt6Packages.fcitx5-qt}/lib/qt-6/plugins"
+  ];
 
   xdg.dataFile = {
     "vicinae/scripts/quick-discord.py" = quickPost "discord" "discord-webhook" "独り言を Discord (cro) に投稿" [ "discord" "post" ];

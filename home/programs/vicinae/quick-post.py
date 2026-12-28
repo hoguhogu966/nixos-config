@@ -40,7 +40,7 @@ def post_discord(message):
         print("Discord の投稿結果を確認できませんでした")
         return
 
-    print("Discord に投稿しました")
+    return True
 
 
 def main(destination):
@@ -51,9 +51,14 @@ def main(destination):
 
     try:
         if destination == "discord":
-            post_discord(message)
+            if not post_discord(message):
+                return
+            print("Discord に投稿しました")
         elif destination == "clipboard":
             subprocess.run([WL_COPY], input=message.encode(), check=True)
             print("クリップボードにコピーしました")
     except (OSError, UnicodeError, subprocess.CalledProcessError):
         print("保存先の設定やアクセス権を確認してください")
+        return
+
+    subprocess.run([VICINAE, "close"], check=False)

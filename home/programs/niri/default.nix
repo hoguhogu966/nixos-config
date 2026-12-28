@@ -172,7 +172,7 @@ in
           hotkey-overlay.title = "Toggle Vicinae";
         };
         "Mod+Shift+Space" = {
-          action = spawn "vicinae" "cmd" "launch" "scripts:quick-discord.py";
+          action = spawn "vicinae" "open" "--query" "Discord (cro)";
           repeat = false;
           hotkey-overlay.title = "Post to Discord";
         };
