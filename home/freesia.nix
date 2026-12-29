@@ -60,7 +60,6 @@
     ./programs/pentect
 
     # wm
-    ./programs/omniwm
 
     # vm
     ./programs/docker

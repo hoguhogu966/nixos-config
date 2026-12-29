@@ -21,7 +21,13 @@ in
 
   launchd.daemons.cloudflared.serviceConfig = {
     Label = "com.cloudflare.cloudflared";
+    # launchd can start before the Nix volume is mounted. Launch a macOS
+    # executable first so launchd can supervise the job even during early boot.
     ProgramArguments = [
+      "/bin/sh"
+      "-c"
+      ''/bin/wait4path "$1" && exec "$@"''
+      "cloudflared"
       "${pkgs.cloudflared}/bin/cloudflared"
       "tunnel"
       "--config"
