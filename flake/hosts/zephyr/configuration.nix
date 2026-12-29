@@ -16,6 +16,16 @@
   # Self-hosted atuin sync server; see modules/services/atuin.
   services.atuin-server.enable = true;
 
+  # macOS tracks the Startpage relay by its resolved Nix store path.
+  system.activationScripts.postActivation.text = lib.mkAfter ''
+    (
+      fw=/usr/libexec/ApplicationFirewall/socketfilterfw
+      relay="$('${pkgs.coreutils}/bin/realpath' '${pkgs.socat}/bin/socat')"
+      "$fw" --add "$relay"
+      "$fw" --unblockapp "$relay"
+    )
+  '';
+
   power.sleep.computer = "never";
 
   # Idle sleep prevention alone does not cover a return to sleep after DarkWake.
