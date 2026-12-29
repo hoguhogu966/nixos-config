@@ -6,6 +6,7 @@
     ../../../modules/sops
     ../../../modules/services/atuin
     ../../../modules/services/cloudflared
+    ../../../modules/services/web/startpage/https.nix
     ../../../modules/network/wireguard/zephyr.nix
   ];
 
