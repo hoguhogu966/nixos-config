@@ -1,8 +1,22 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   dir = "${config.home.homeDirectory}/src/gitea/startpage";
 in
 {
+  # The WireGuard address belongs to macOS, outside the Colima VM.
+  launchd.agents.startpage-wireguard = {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        "${pkgs.socat}/bin/socat"
+        "TCP4-LISTEN:8888,bind=10.10.0.3,reuseaddr,fork"
+        "TCP4:127.0.0.1:8888"
+      ];
+      KeepAlive = true;
+      ThrottleInterval = 15;
+    };
+  };
+
   services.containerProjects.startpage = {
     envFile = "${dir}/.env";
     containers.startpage = {
