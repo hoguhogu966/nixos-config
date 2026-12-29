@@ -10,7 +10,10 @@ in
     containers.startpage = {
       image = "startpage-startpage:latest";
       user = "\${APP_UID:-1000}:\${APP_GID:-1000}";
-      ports = [ "127.0.0.1:8888:8000" ];
+      ports = [
+        "127.0.0.1:8888:8000"
+        "10.10.0.3:8888:8000"
+      ];
       volumes = [
         "${dir}/data:/app/data"
         "${dir}/config:/app/config:ro"
