@@ -1,3 +1,5 @@
+;;; init.el --- Emacs initialization -*- lexical-binding: t; -*-
+
 (eval-and-compile
   (when (or load-file-name byte-compile-current-file)
     (setq user-emacs-directory

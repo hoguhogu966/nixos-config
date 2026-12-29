@@ -1,3 +1,5 @@
+;;; 40-markdown-mode.el --- Markdown configuration -*- lexical-binding: t; -*-
+
 (defvar-local my-markdown-mermaid-preview-file nil)
 
 (defun my-markdown-format-buffer-with-prettier ()
