@@ -18,7 +18,6 @@ in
         PORT = "50321";
         DB = "${home}/.local/share/fuka/letters.sqlite";
       };
-      LimitLoadToSessionType = "Background";
       RunAtLoad = true;
       KeepAlive = true;
       StandardOutPath = "${home}/Library/Logs/fuka.log";

@@ -3,8 +3,6 @@ let
   dir = "${config.home.homeDirectory}/src/gitea/startpage";
 in
 {
-  launchd.agents.containers-startpage.config.LimitLoadToSessionType = "Background";
-
   services.containerProjects.startpage = {
     envFile = "${dir}/.env";
     containers.startpage = {
