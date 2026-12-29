@@ -1,7 +1,7 @@
 { username, ... }:
 {
   networking.wg-quick.interfaces.wg0 = {
-    autostart = false;
+    autostart = true;
     privateKeyFile = "/home/${username}/.config/wireguard/privatekey";
     address = [
       "10.10.0.2/32"
