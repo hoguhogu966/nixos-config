@@ -58,6 +58,7 @@ in
 
           "sidebar.verticalTabs" = true;
           "sidebar.visibility" = "hide-sidebar";
+          "browser.startup.homepage" = "https://startpage.siokon.net/";
           "browser.translations.automaticallyPopup" = false;
           "layout.spellcheckDefault" = 0;
           "signon.rememberSignons" = false;
