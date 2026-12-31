@@ -18,7 +18,7 @@
         "${config.home.homeDirectory}/src/tool/vikunja/files:/app/vikunja/files"
       ];
       environment = {
-        VIKUNJA_SERVICE_PUBLICURL = "https://zephyr.tail32a8e5.ts.net:10101/";
+        VIKUNJA_SERVICE_PUBLICURL = "https://vikunja.siokon.net/";
         VIKUNJA_DATABASE_HOST = "db";
         VIKUNJA_DATABASE_PASSWORD = "\${VIKUNJA_DB_PASSWORD}";
         VIKUNJA_DATABASE_TYPE = "postgres";
