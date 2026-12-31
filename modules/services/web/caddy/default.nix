@@ -1,8 +1,10 @@
 { pkgs, lib, ... }:
 let
-  domain = "startpage.siokon.net";
+  server_ip = "10.10.0.3";
+  startpage_domain = "startpage.siokon.net";
+  vikunja_domain = "vikunja.siokon.net";
   state = "/var/lib/startpage-acme";
-  cert = "${state}/certificates/${domain}";
+  cert = "${state}/certificates/${startpage_domain}";
   token = "/etc/startpage/cloudflare-token";
   caddyfile = pkgs.writeText "Caddyfile" ''
     {
@@ -12,13 +14,18 @@ let
         protocols h1 h2
       }
     }
-    https://${domain} {
-      bind 10.10.0.3
+    https://${startpage_domain} {
+      bind ${server_ip}
       tls ${cert}.crt ${cert}.key
       reverse_proxy 127.0.0.1:8888
     }
+    https://${vikunja_domain} {
+      bind ${server_ip}
+      tls ${cert}.crt ${cert}.key
+      reverse_proxy 127.0.0.1:10000
+    }
   '';
-  proxy = pkgs.writeShellScript "startpage-https" ''
+  proxy = pkgs.writeShellScript "caddy-https" ''
     set -eu
     while [ ! -s ${cert}.crt ] || [ ! -s ${cert}.key ]; do
       /bin/sleep 30
@@ -32,8 +39,12 @@ let
     export CF_DNS_API_TOKEN_FILE=${token}
     exec ${pkgs.lego}/bin/lego run --accept-tos --account-id startpage \
       --server https://acme-v02.api.letsencrypt.org/directory \
-      --path ${state} --domains ${domain} --dns cloudflare \
-      --deploy-hook '/bin/launchctl kickstart -k system/local.zephyr.startpage-https'
+      --path ${state} \
+      --domains ${startpage_domain} \
+      --domains ${vikunja_domain} \
+      --force-cert-domains \
+      --dns cloudflare \
+      --deploy-hook '/bin/launchctl kickstart -k system/local.zephyr.caddy-https'
   '';
 in
 {
@@ -42,20 +53,20 @@ in
     /usr/libexec/ApplicationFirewall/socketfilterfw --unblockapp ${pkgs.caddy}/bin/caddy
   '';
 
-  launchd.daemons.startpage-https.serviceConfig = {
-    Label = "local.zephyr.startpage-https";
+  launchd.daemons.caddy-https.serviceConfig = {
+    Label = "local.zephyr.caddy-https";
     EnvironmentVariables.HOME = "${state}";
     ProgramArguments = [ "${proxy}" ];
     KeepAlive = true;
     ThrottleInterval = 30;
-    StandardErrorPath = "/var/log/startpage-https.log";
+    StandardErrorPath = "/var/log/caddy-https.log";
   };
 
-  launchd.daemons.startpage-acme.serviceConfig = {
-    Label = "local.zephyr.startpage-acme";
+  launchd.daemons.caddy-acme.serviceConfig = {
+    Label = "local.zephyr.caddy-acme";
     ProgramArguments = [ "${issue}" ];
     RunAtLoad = true;
     StartInterval = 43200;
-    StandardErrorPath = "/var/log/startpage-acme.log";
+    StandardErrorPath = "/var/log/caddy-acme.log";
   };
 }
