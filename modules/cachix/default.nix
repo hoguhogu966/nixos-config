@@ -1,29 +1,28 @@
-{ pkgs, ... }:
 {
-  environment.systemPackages = with pkgs; [
-    cachix
-  ];
+  device,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  # CI reads the same URL/key pairs before installing Nix.
+  allCaches = builtins.fromJSON (builtins.readFile ./caches.json);
+  selected = builtins.filter (cache: builtins.elem device cache.hosts) allCaches;
+  hasProfile = selected != [ ];
+  # Unlisted hosts keep their full cache list and Nix defaults.
+  caches = if hasProfile then selected else allCaches;
+in
+{
+  environment.systemPackages = [ pkgs.cachix ];
 
-  nix = {
-    settings = {
-      substituters = [
-        "https://siokonbu966.cachix.org"
-        "https://kopuz.cachix.org"
-        "https://nix-community.cachix.org"
-        "https://ghostty.cachix.org"
-        "https://niri.cachix.org"
-        "https://lanzaboote.cachix.org"
-        "https://cache.nixos-cuda.org"
-      ];
-      trusted-public-keys = [
-        "siokonbu966.cachix.org-1:RrvzXSLjP8pq8fgMSeI62P5l19lLinBd5cYSF017pKg="
-        "kopuz.cachix.org-1:J2X3AnAYhKTJW5S3aCLoA1ckonQXVNZMQvhZA0YAufw="
-        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-        "ghostty.cachix.org-1:QB389yTa6gTyneehvqG58y0WnHjQOqgnA+wBnpWWxns="
-        "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
-        "lanzaboote.cachix.org-1:Nt9//zGmqkg1k5iu+B3bkj3OmHKjSw9pvf3faffLLNk="
-        "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-      ];
-    };
+  nix.settings = {
+    # NixOS and nix-darwin add cache.nixos.org and its key separately.
+    substituters = map (cache: cache.url) caches;
+    trusted-public-keys = map (cache: cache.key) caches;
+
+    # Reuse signed outputs from CI even for derivations with allowSubstitutes = false.
+    always-allow-substitutes = lib.mkIf hasProfile true;
+    # Retry a miss soon after CI publishes a newly built path.
+    narinfo-cache-negative-ttl = lib.mkIf hasProfile 300;
   };
 }

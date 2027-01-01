@@ -6,10 +6,11 @@
   ...
 }:
 let
-inherit (inputs) nix-darwin nix-homebrew brew-nix homebrew-core homebrew-cask homebrew-bundle home-manager nixvim my-dotfiles sops-nix;
+  device = "freesia";
+  inherit (inputs) nix-darwin nix-homebrew brew-nix homebrew-core homebrew-cask homebrew-bundle home-manager nixvim my-dotfiles sops-nix;
 in
 nix-darwin.lib.darwinSystem {
-  specialArgs = { inherit self inputs username; };
+  specialArgs = { inherit self inputs username device; };
   modules = [
     ./configuration.nix
     home-manager.darwinModules.home-manager
@@ -45,7 +46,7 @@ nix-darwin.lib.darwinSystem {
     {
       nixpkgs.overlays = [
         brew-nix.overlays.default
-        (final: prev: {
+        (final: _: {
           omniwm = final.callPackage ../../../pkgs/omniwm.nix { };
           ink = final.callPackage ../../../pkgs/ink.nix { };
           effectcraft = final.callPackage ../../../pkgs/effectcraft.nix { };
@@ -56,9 +57,6 @@ nix-darwin.lib.darwinSystem {
           ollama = final.callPackage ../../../pkgs/ollama.nix {
             ollama = inputs.nixpkgs-unstable.legacyPackages.${final.stdenv.hostPlatform.system}.ollama;
           };
-          protobuf = prev.protobuf.overrideAttrs (_: {
-            doCheck = false;
-          });
         })
       ];
       home-manager = {
@@ -66,14 +64,13 @@ nix-darwin.lib.darwinSystem {
         useUserPackages = true;
         backupFileExtension = "backup";
         extraSpecialArgs = {
-          inherit isCI;
+          inherit isCI device;
           inherit
             inputs
             my-dotfiles
             username
           ;
           nixvim-module = nixvim.homeModules.nixvim;
-          device = "freesia";
         };
         users.${username} = import ../../../home/freesia.nix;
       };

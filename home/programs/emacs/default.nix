@@ -1,14 +1,18 @@
-{ pkgs, lib, ... }:
+{ osConfig, pkgs, lib, ... }:
 let
   # Wayland (niri) では pgtk ビルドが必須。darwin では通常の emacs (NS)。
   emacsPkg =
-    if pkgs.stdenv.isDarwin then
+    if pkgs.stdenv.hostPlatform.isDarwin then
       pkgs.emacs
     else
       (pkgs.emacs-pgtk or pkgs.emacs);
-  emacsPackage = emacsPkg.override {
-    withNativeCompilation = false;
-  };
+  # first-linux も saffron の home を使うため、実際のホスト名で判定する。
+  # saffron とその CI では公式キャッシュの PGTK ビルドをそのまま使う。
+  emacsPackage =
+    if pkgs.stdenv.hostPlatform.isLinux && osConfig.networking.hostName == "saffron" then
+      emacsPkg
+    else
+      emacsPkg.override { withNativeCompilation = false; };
 
   tex = pkgs.texliveSmall.withPackages (ps: with ps; [
     latexmk
@@ -45,7 +49,7 @@ in
     pkgs.biz-ud-gothic
   ]
   # 端末 (`emacs -nw') 用のシステム連携ツール。GUI 用は内蔵 selection で動く。
-  ++ lib.optionals pkgs.stdenv.isLinux [
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     pkgs.wl-clipboard
     pkgs.xclip
     pkgs.xsel

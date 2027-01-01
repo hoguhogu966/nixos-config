@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://siokonbu966.cachix.org",
+    "key": "siokonbu966.cachix.org-1:RrvzXSLjP8pq8fgMSeI62P5l19lLinBd5cYSF017pKg=",
+    "hosts": ["saffron", "freesia", "zephyr"]
+  },
+  {
+    "url": "https://kopuz.cachix.org",
+    "key": "kopuz.cachix.org-1:J2X3AnAYhKTJW5S3aCLoA1ckonQXVNZMQvhZA0YAufw=",
+    "hosts": ["saffron", "freesia"]
+  },
+  {
+    "url": "https://nix-community.cachix.org",
+    "key": "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=",
+    "hosts": ["saffron", "freesia", "zephyr"]
+  },
+  {
+    "url": "https://ghostty.cachix.org",
+    "key": "ghostty.cachix.org-1:QB389yTa6gTyneehvqG58y0WnHjQOqgnA+wBnpWWxns=",
+    "hosts": ["saffron"]
+  },
+  {
+    "url": "https://niri.cachix.org",
+    "key": "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964=",
+    "hosts": ["saffron"]
+  },
+  {
+    "url": "https://lanzaboote.cachix.org",
+    "key": "lanzaboote.cachix.org-1:Nt9//zGmqkg1k5iu+B3bkj3OmHKjSw9pvf3faffLLNk=",
+    "hosts": ["saffron"]
+  },
+  {
+    "url": "https://cache.nixos-cuda.org",
+    "key": "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=",
+    "hosts": ["saffron"]
+  }
+]
