@@ -28,10 +28,12 @@ jobs:
         include:
           - platform: NixOS
             runner: ubuntu-latest
+            cache-hosts: saffron
             hosts: nixosConfigurations.saffron
           - platform: Darwin
             # Kopuz realizes a Darwin source derivation during evaluation.
             runner: macos-15
+            cache-hosts: freesia zephyr
             hosts: darwinConfigurations.freesia darwinConfigurations.zephyr
 
     steps:
@@ -46,21 +48,32 @@ jobs:
           sudo docker image prune --all --force || true
           df -h /
 
-      - uses: cachix/install-nix-action@v31
+      - uses: ./.github/actions/setup-nix
         with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-          # Same substituters as the build jobs: eval realizes a couple of
-          # import-from-derivation paths, which should come from the cache
-          # rather than being built on the runner.
-          extra_nix_config: |
-            experimental-features = nix-command flakes
-            max-jobs = 2
-            cores = 2
-            extra-substituters = https://siokonbu966.cachix.org https://kopuz.cachix.org https://nix-community.cachix.org https://ghostty.cachix.org https://niri.cachix.org https://lanzaboote.cachix.org https://cache.nixos-cuda.org
-            extra-trusted-public-keys = siokonbu966.cachix.org-1:RrvzXSLjP8pq8fgMSeI62P5l19lLinBd5cYSF017pKg= kopuz.cachix.org-1:J2X3AnAYhKTJW5S3aCLoA1ckonQXVNZMQvhZA0YAufw= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= ghostty.cachix.org-1:QB389yTa6gTyneehvqG58y0WnHjQOqgnA+wBnpWWxns= niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964= lanzaboote.cachix.org-1:Nt9//zGmqkg1k5iu+B3bkj3OmHKjSw9pvf3faffLLNk= cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=
+          cache-hosts: ${{ matrix.cache-hosts }}
+
+      # Only eval on main writes a snapshot. Start each new lock from scratch
+      # so old tarballs do not accumulate across daily input updates.
+      - name: Cache locked flake inputs
+        if: github.event_name == 'push'
+        uses: actions/cache@v5
+        with:
+          path: &input-paths |
+            ${{ runner.temp }}/nix-inputs/tarball-cache*
+            ${{ runner.temp }}/nix-inputs/fetcher-cache-v*.sqlite*
+          key: &input-key nix-inputs-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('flake.lock') }}
+
+      - name: Restore flake inputs
+        if: github.event_name != 'push'
+        uses: actions/cache/restore@v5
+        with: &restore-inputs
+          path: *input-paths
+          key: *input-key
+          restore-keys: nix-inputs-v1-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Evaluate host configurations
         env:
+          NIX_CACHE_HOME: ${{ runner.temp }}/nix-inputs
           HOST_CONFIGURATIONS: ${{ matrix.hosts }}
         run: |
           set -uo pipefail
@@ -179,26 +192,35 @@ jobs:
           sudo docker image prune --all --force || true
           df -h /
 
-      - uses: cachix/install-nix-action@v31
+      - uses: ./.github/actions/setup-nix
         with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-          # Keep memory use bounded (four parallel builds with four compile
-          # jobs each got the runner OOM-killed) and pull from the same
-          # caches as modules/cachix so fewer derivations are built locally.
-          extra_nix_config: |
-            experimental-features = nix-command flakes
-            max-jobs = 2
-            cores = 2
-            extra-substituters = https://siokonbu966.cachix.org https://kopuz.cachix.org https://nix-community.cachix.org https://ghostty.cachix.org https://niri.cachix.org https://lanzaboote.cachix.org https://cache.nixos-cuda.org
-            extra-trusted-public-keys = siokonbu966.cachix.org-1:RrvzXSLjP8pq8fgMSeI62P5l19lLinBd5cYSF017pKg= kopuz.cachix.org-1:J2X3AnAYhKTJW5S3aCLoA1ckonQXVNZMQvhZA0YAufw= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= ghostty.cachix.org-1:QB389yTa6gTyneehvqG58y0WnHjQOqgnA+wBnpWWxns= niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964= lanzaboote.cachix.org-1:Nt9//zGmqkg1k5iu+B3bkj3OmHKjSw9pvf3faffLLNk= cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=
+          cache-hosts: saffron
 
-      - uses: cachix/cachix-action@v17
+      - uses: actions/cache/restore@v5
+        with: *restore-inputs
+
+      # The default public cache is already in nix.conf. PRs only need
+      # Cachix itself when the repository specifies a different cache.
+      - &cachix
+        uses: cachix/cachix-action@v17
+        if: github.event_name != 'pull_request' || (vars.CACHIX_CACHE != '' && vars.CACHIX_CACHE != 'siokonbu966')
         with:
           name: ${{ vars.CACHIX_CACHE || 'siokonbu966' }}
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN || '' }}
+          authToken: ${{ github.event_name != 'pull_request' && secrets.CACHIX_AUTH_TOKEN || '' }}
+          skipAddingSubstituter: ${{ !vars.CACHIX_CACHE || vars.CACHIX_CACHE == 'siokonbu966' }}
           skipPush: ${{ github.event_name == 'pull_request' }}
 
-      - run: nix build --no-link --print-build-logs '.#nixosConfigurations.saffron-ci.config.system.build.toplevel'
+      - env:
+          NIX_CACHE_HOME: ${{ runner.temp }}/nix-inputs
+        run: nix build --no-link --print-build-logs '.#nixosConfigurations.saffron-ci.config.system.build.toplevel'
+
+      # The CI profile omits secure boot. Build just the unsigned tool and
+      # stub used on the desktop, without invoking any boot or signing steps.
+      - name: Cache saffron's Lanzaboote package
+        if: github.event_name == 'push'
+        env:
+          NIX_CACHE_HOME: ${{ runner.temp }}/nix-inputs
+        run: nix build --no-link --print-build-logs '.#nixosConfigurations.saffron.config.boot.lanzaboote.package'
 
   build-darwin:
     needs: changes
@@ -229,20 +251,22 @@ jobs:
             /usr/lib/jvm /usr/local/share/chromium
           df -h /
 
-      - uses: cachix/install-nix-action@v31
+      - uses: ./.github/actions/setup-nix
         with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-          extra_nix_config: |
-            experimental-features = nix-command flakes
-            max-jobs = 2
-            cores = 2
-            extra-substituters = https://siokonbu966.cachix.org https://kopuz.cachix.org https://nix-community.cachix.org https://ghostty.cachix.org https://niri.cachix.org https://lanzaboote.cachix.org https://cache.nixos-cuda.org
-            extra-trusted-public-keys = siokonbu966.cachix.org-1:RrvzXSLjP8pq8fgMSeI62P5l19lLinBd5cYSF017pKg= kopuz.cachix.org-1:J2X3AnAYhKTJW5S3aCLoA1ckonQXVNZMQvhZA0YAufw= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= ghostty.cachix.org-1:QB389yTa6gTyneehvqG58y0WnHjQOqgnA+wBnpWWxns= niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964= lanzaboote.cachix.org-1:Nt9//zGmqkg1k5iu+B3bkj3OmHKjSw9pvf3faffLLNk= cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=
+          cache-hosts: freesia zephyr
 
-      - uses: cachix/cachix-action@v17
-        with:
-          name: ${{ vars.CACHIX_CACHE || 'siokonbu966' }}
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN || '' }}
-          skipPush: ${{ github.event_name == 'pull_request' }}
+      - uses: actions/cache/restore@v5
+        with: *restore-inputs
 
-      - run: nix build --fallback --no-link --print-build-logs '.#darwinConfigurations.freesia-ci.config.system.build.toplevel'
+      - *cachix
+
+      - env:
+          NIX_CACHE_HOME: ${{ runner.temp }}/nix-inputs
+        run: nix build --fallback --no-link --print-build-logs '.#darwinConfigurations.freesia-ci.config.system.build.toplevel'
+
+      # Only the custom binary is needed from the server configuration.
+      - name: Cache zephyr's cloudflared package
+        if: github.event_name == 'push'
+        env:
+          NIX_CACHE_HOME: ${{ runner.temp }}/nix-inputs
+        run: nix build --fallback --no-link --print-build-logs '.#darwinConfigurations.zephyr.pkgs.cloudflared'

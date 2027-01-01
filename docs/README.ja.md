@@ -78,7 +78,21 @@ nix eval '.#nixosConfigurations.<host>.config.system.build.toplevel.drvPath'
 nix eval '.#darwinConfigurations.<host>.config.system.build.toplevel.drvPath'
 ```
 
-CI は `.#nixosConfigurations.saffron-ci...toplevel` と `.#darwinConfigurations.freesia...toplevel` を参照ビルドターゲットとして使用する。
+### ビルドキャッシュ
+
+saffron、freesia、zephyr と CI は [同じキャッシュ一覧](../modules/cachix/caches.json) から URL と公開鍵を読み込む。`hosts` には利用するホストを指定する。公式の `cache.nixos.org` は NixOS と nix-darwin が追加する。
+
+この 3 台では `always-allow-substitutes` を有効にし、通常はローカル生成される派生物にも署名済みのキャッシュを使う。ローカルビルドが減る一方、小さなファイルの取得件数は増える。キャッシュに見つからなかったパスは 5 分後から再照会できる。これらの設定は各端末で構成を切り替えた後のビルドから有効になる。
+
+CI では `saffron-ci` と `freesia-ci` をビルドする。`main` への push 時には、これらに含まれない saffron の Lanzaboote と zephyr の cloudflared も個別にビルドする。PR は既存のキャッシュを読み取るだけで、Cachix や GitHub Actions のキャッシュには書き込まない。
+
+各端末で、ローカルビルドとキャッシュからの取得予定を確認できる。
+
+```bash
+nix build --dry-run '.#nixosConfigurations.saffron.config.system.build.toplevel'
+nix build --dry-run '.#darwinConfigurations.freesia.config.system.build.toplevel'
+nix build --dry-run '.#darwinConfigurations.zephyr.config.system.build.toplevel'
+```
 
 ## ドキュメント
 

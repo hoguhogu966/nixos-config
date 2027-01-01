@@ -1,12 +1,42 @@
 name: 'Setup Nix'
-description: 'Install Nix with flakes enabled'
+description: 'Install Nix with flakes and optional host binary caches'
+
+inputs:
+  cache-hosts:
+    description: 'Space-separated hosts whose binary caches are needed by this job'
+    required: false
+    default: ''
 
 runs:
   using: 'composite'
   steps:
+    - name: Select binary caches
+      if: inputs.cache-hosts != ''
+      id: caches
+      shell: bash
+      env:
+        CACHE_HOSTS: ${{ inputs.cache-hosts }}
+      run: |
+        # Larger compile limits have caused OOMs on hosted runners.
+        {
+          echo 'config<<EOF'
+          echo 'max-jobs = 2'
+          echo 'cores = 2'
+          jq -er --arg hosts "$CACHE_HOSTS" '
+            ($hosts | split(" ")) as $wanted |
+            ($wanted - [.[].hosts[]]) as $unknown |
+            if $unknown != [] then error("No caches configured for \($unknown)") else . end |
+            map(select(any(.hosts[]; . as $host | $wanted | index($host)))) |
+            "extra-substituters = \(map(.url) | join(" "))",
+            "extra-trusted-public-keys = \(map(.key) | join(" "))"
+          ' modules/cachix/caches.json
+          echo 'EOF'
+        } >> "$GITHUB_OUTPUT"
+
     - name: Install Nix
       uses: cachix/install-nix-action@v31
       with:
         github_access_token: ${{ github.token }}
         extra_nix_config: |
           experimental-features = nix-command flakes
+          ${{ steps.caches.outputs.config }}
