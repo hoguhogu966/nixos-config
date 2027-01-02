@@ -69,9 +69,7 @@ in
         autoupdate = true;
       };
     };
-    # zephyr signs without a fixed key; freesia signs with the Secure Enclave
-    # identity managed by programs.nix-secure-enclave-key, which sets
-    # programs.git.signing.key itself.
+    # nix-secure-enclave-key sets the signing key on zephyr and freesia.
     signing = {
       format = "ssh";
     } // lib.optionalAttrs (device != "zephyr" && device != "freesia") {

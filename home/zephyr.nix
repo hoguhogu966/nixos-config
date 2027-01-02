@@ -15,6 +15,7 @@
 
     # cli
     ./programs/git
+    ./programs/nix-secure-enclave-key
     ./programs/opencode
     ./programs/codex
     ./programs/direnv
